@@ -334,12 +334,74 @@ footer.site .link{min-height:44px}
 .ov-card .list{display:grid;gap:8px}
 @media (prefers-reduced-motion:reduce){.ov-bar{transition:none}}
 @media (max-width:600px){.ov-v{font-size:30px}.ov-tile{padding:12px 13px}.adm>.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.adm>.tabs::-webkit-scrollbar{display:none}.adm>.tabs .chip{flex:0 0 auto;white-space:nowrap}.ov-card{padding:16px 14px 8px}.ov-card h3{font-size:22px}.ov-hb{grid-template-columns:84px 1fr 28px}}
+/* ===== v5 public redesign ===== */
+:root{--sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px;--ink-plate:#151A22}
+section[id]{scroll-margin-top:72px}
+/* header */
+.logo{background:var(--plate);color:var(--ink-plate);border-radius:7px;width:46px;height:34px;font-size:23px;box-shadow:inset 0 0 0 2px var(--plate),inset 0 0 0 3.5px var(--ink-plate)}
+.brand .t{letter-spacing:.1em;color:#F2B27C}
+.hl{display:none;margin-left:auto;margin-right:20px;gap:2px}
+.hl button{background:none;border:0;color:#C3CFE2;font:500 15px 'Instrument Sans',sans-serif;min-height:44px;padding:0 14px;border-radius:8px;cursor:pointer}
+.hl button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.hl button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media (min-width:880px){body:not([data-route=status]):not([data-route=admin]) .hl{display:flex}}
+/* hero */
+.hero{padding-top:clamp(36px,6vw,72px)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-4) 56px;align-items:center}
+@media (min-width:980px){.hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr)}}
+.hero h1{font-size:clamp(52px,8vw,92px);margin-bottom:22px}
+.hero-copy .lead{margin-bottom:28px}
+.plate{position:relative;background:var(--plate);color:var(--ink-plate);border:4px solid var(--ink-plate);border-radius:16px;padding:26px clamp(20px,3vw,32px) 22px;box-shadow:inset 0 0 0 4px var(--plate),inset 0 0 0 6px var(--ink-plate),0 30px 60px -24px rgba(0,0,0,.65)}
+.plate::before,.plate::after{content:"";position:absolute;top:14px;width:9px;height:9px;border-radius:50%;background:var(--ink-plate);opacity:.85}
+.plate::before{left:16px}.plate::after{right:16px}
+.plate-t{font:800 clamp(30px,3.4vw,40px)/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px;text-align:center}
+.plate-g{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px 18px}
+.pf-d{grid-column:1/-1}
+.pf label{display:block;font-size:14px;font-weight:600;margin:0 0 2px}
+.pf input{width:100%;height:56px;background:transparent;border:0;border-bottom:3px solid var(--ink-plate);border-radius:0;padding:0 2px;font:800 34px/1 'Big Shoulders Display',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-plate)}
+.pf input::placeholder{color:#5C4F0A;opacity:1}
+.pf input:focus{outline:none;background:rgba(21,26,34,.08);box-shadow:0 3px 0 0 var(--orange)}
+.pf input:focus-visible{outline:3px solid var(--ink-plate);outline-offset:2px;box-shadow:none}
+.plate-go{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-top:20px;border:0;border-radius:var(--r-m);background:var(--ink-plate);color:#fff;font:600 18px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .15s}
+.plate-go:hover{background:#000}
+.plate-go:focus-visible{outline:3px solid var(--ink-plate);outline-offset:3px}
+.plate-n{margin:12px 0 0;text-align:center;font-size:14px;font-weight:500}
+.perks{margin-top:clamp(36px,5vw,56px)}
+.road{height:clamp(90px,14vw,170px);margin-top:0}
+/* about band */
+.about{background:var(--navy);color:#fff;border-top:0;padding:clamp(56px,8vw,104px) 0}
+.about h2{color:#fff}
+.about .who-t p{color:#D3DCEB}
+.about .vm{border-top:2px solid var(--plate)}
+.about .vm-b h3,.about .cv-h{color:var(--plate)}
+.about .vm-b p{color:#fff}
+.about .cv dt{color:#fff}
+.about .cv dd{color:#B9C6DA}
+.about .cv>div{border-left-color:var(--plate)}
+/* what we buy */
+.buy{border-top:1px solid var(--line)}
+.makes{list-style:none;margin:36px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px clamp(20px,3.4vw,44px)}
+.makes li{font:800 clamp(34px,5.6vw,68px)/1.08 'Big Shoulders Display','Arial Narrow',sans-serif;text-transform:uppercase;color:var(--navy);letter-spacing:.01em}
+.makes li.more{color:var(--mut);font-weight:700}
+/* form section */
+.sec.tint{border-top:1px solid #D9E1EE}
+/* closing band */
+.cta{background:var(--navy);color:#fff;padding:clamp(48px,7vw,84px) 0}
+.cta .wrap{display:flex;flex-wrap:wrap;gap:var(--sp-3) 56px;align-items:center;justify-content:space-between}
+.cta .wrap>div:first-child{flex:1 1 380px;min-width:0}
+.cta h2{color:#fff}
+.cta p{margin:14px 0 0;color:#C3CFE2;font-size:18px;max-width:46ch}
+.cta .row{flex:0 1 auto}
+.cta .btn.big{min-width:0}
+@media (max-width:600px){.cta .row .btn{flex:1 1 100%}.plate-g{grid-template-columns:84px minmax(0,1fr)}.pf input{font-size:30px}.hero h1{font-size:clamp(46px,14.5vw,68px)}}
+@media (prefers-reduced-motion:reduce){.plate-go{transition:none}}
 </style>
 </head>
 <body>
 <div class="topbar">Mon–Sat, 9am–7pm <b>CASH DEALS WELCOME</b></div>
 <header class="site"><div class="wrap">
-<button class="brand" data-go=""><span class="logo">FQ</span><span><span class="n">FQ DEALERSHIP</span><span class="t">QUALITY USED CARS</span></span></button>
+<button class="brand" data-go=""><span class="logo" aria-hidden="true">FQ</span><span><span class="n">FQ DEALERSHIP</span><span class="t">QUALITY USED CARS</span></span></button>
+<div class="hl" id="hl"><button data-scroll="how">How it works</button><button data-scroll="about">About us</button><button data-scroll="faq">FAQ</button></div>
 <nav class="site" id="nav"></nav>
 </div></header>
 <main id="app"></main>
@@ -368,6 +430,10 @@ const svg=k=>`<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke
 /* ---------- routing ---------- */
 const app=$('#app');
 function go(r){location.hash=r?'#'+r:'#';route();window.scrollTo(0,0)}
+document.addEventListener('submit',e=>{if(e.target.id!=='qs')return;e.preventDefault();
+  [['year','qs-year'],['make','qs-make'],['model','qs-model']].forEach(([t,s])=>{const f=document.getElementById(t),q=document.getElementById(s);if(f&&q&&q.value.trim())f.value=q.value.trim()});
+  const sec=document.getElementById('sell-form');if(sec)sec.scrollIntoView({behavior:'smooth'});
+  const nx=['year','make','model','trim','mileage'].map(i=>document.getElementById(i)).find(f=>f&&!f.value);if(nx)setTimeout(()=>nx.focus({preventScroll:true}),500)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}const sc=e.target.closest('[data-scroll]');if(sc){e.preventDefault();const el=document.getElementById(sc.dataset.scroll);if(el)el.scrollIntoView({behavior:'smooth'})}});
 window.addEventListener('hashchange',route);
 function route(){const h=location.hash.replace('#','');
@@ -380,9 +446,24 @@ function route(){const h=location.hash.replace('#','');
 function viewHome(){
 app.innerHTML=`
 <section class="hero"><div class="wrap">
+<div class="hero-grid">
+<div class="hero-copy">
 <h1>Sell your car<br>in one visit.</h1>
 <p class="lead">Tell us about your vehicle and send a few photos. We come back with a fair, no-obligation offer. Bring it in, we inspect it, and you get paid the same day.</p>
-<div class="row"><button class="btn big" data-scroll="sell-form">Get my offer</button><button class="btn big ghost" data-scroll="how">How it works</button></div>
+<div class="row"><button class="btn big ghost" data-scroll="how">How it works</button></div>
+</div>
+<form class="plate" id="qs" aria-labelledby="qs-t">
+<p class="plate-t" id="qs-t">Start your offer</p>
+<div class="plate-g">
+<div class="pf pf-y"><label for="qs-year">Year</label><input id="qs-year" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2019"></div>
+<div class="pf pf-m"><label for="qs-make">Make</label><input id="qs-make" list="qs-makes" autocomplete="off" placeholder="Toyota"></div>
+<div class="pf pf-d"><label for="qs-model">Model</label><input id="qs-model" autocomplete="off" placeholder="Corolla"></div>
+</div>
+<datalist id="qs-makes"><option value="Toyota"><option value="Nissan"><option value="Honda"><option value="Subaru"><option value="Mazda"><option value="Mitsubishi"><option value="Suzuki"><option value="Isuzu"><option value="Volkswagen"><option value="Mercedes-Benz"><option value="BMW"><option value="Land Rover"></datalist>
+<button class="plate-go" type="submit">Get my offer</button>
+<p class="plate-n">About three minutes. No obligation.</p>
+</form>
+</div>
 <ul class="perks">
 <li>${svg('cash')}<span><b>Fair cash offers</b> on any make or model</span></li>
 <li>${svg('shield')}<span><b>Any condition</b>, running or not</span></li>
@@ -404,6 +485,17 @@ app.innerHTML=`
 </div>
 </section>
 
+<section class="sec" id="how"><div class="wrap">
+<h2>How selling works</h2>
+<p class="sub">From telling us about your car to cash in hand, usually within a day or two.</p>
+<ol class="route">
+<li><span class="stop">1</span><h3>Tell us about it</h3><p>Fill out the form below with your vehicle's details and a few photos. It takes about three minutes.</p></li>
+<li><span class="stop">2</span><h3>Get an offer</h3><p>Our reviewer checks the details and photos, then approves your car and sends an offer, usually within a day.</p></li>
+<li><span class="stop">3</span><h3>Bring it in</h3><p>Visit us and we inspect the car so the offer can be confirmed.</p></li>
+<li><span class="stop">4</span><h3>Get paid</h3><p>Sign the paperwork and walk away with payment the same day. No waiting on a cheque.</p></li>
+</ol>
+</div></section>
+
 <section class="sec about" id="about"><div class="wrap">
 <div class="who">
 <h2>Who we are</h2>
@@ -423,15 +515,10 @@ app.innerHTML=`
 </dl>
 </div></section>
 
-<section class="sec" id="how"><div class="wrap">
-<h2>How selling works</h2>
-<p class="sub">From telling us about your car to cash in hand, usually within a day or two.</p>
-<ol class="route">
-<li><span class="stop">1</span><h3>Tell us about it</h3><p>Fill out the form below with your vehicle's details and a few photos. It takes about three minutes.</p></li>
-<li><span class="stop">2</span><h3>Get an offer</h3><p>Our reviewer checks the details and photos, then approves your car and sends an offer, usually within a day.</p></li>
-<li><span class="stop">3</span><h3>Bring it in</h3><p>Visit us and we inspect the car so the offer can be confirmed.</p></li>
-<li><span class="stop">4</span><h3>Get paid</h3><p>Sign the paperwork and walk away with payment the same day. No waiting on a cheque.</p></li>
-</ol>
+<section class="sec buy" id="we-buy"><div class="wrap">
+<h2>What we buy</h2>
+<p class="sub">We buy any make or model, in any condition. These are the ones we see most.</p>
+<ul class="makes"><li>Toyota</li><li>Nissan</li><li>Honda</li><li>Subaru</li><li>Mazda</li><li>Mitsubishi</li><li>Suzuki</li><li>Isuzu</li><li>Volkswagen</li><li>Mercedes-Benz</li><li>BMW</li><li>Land Rover</li><li class="more">Any other make</li></ul>
 </div></section>
 
 <section class="sec tint" id="sell-form"><div class="wrap"><div class="cols">
@@ -457,6 +544,10 @@ app.innerHTML=`
 <details><summary>When do I get paid?</summary><p>The same day. Bring the car in, we inspect it, you sign the paperwork and walk away with payment.</p></details>
 <details><summary>Do I need to send photos?</summary><p>A few clear shots help most: the outside, the inside and the odometer. The more you share, the more accurate our offer will be.</p></details>
 </div>
+</div></section>
+<section class="cta" id="contact"><div class="wrap">
+<div><h2>Ready to sell your car?</h2><p>Send us the details and photos. A reviewer gets back to you with an offer, usually within a day.</p></div>
+<div class="row"><button class="btn big" data-scroll="sell-form">Get my offer</button><a class="btn big ghost" href="https://wa.me/14033630449" target="_blank" rel="noopener">WhatsApp us</a><a class="btn big ghost" href="tel:+14033630449">Call us</a></div>
 </div></section>`;
 formView();}
 
