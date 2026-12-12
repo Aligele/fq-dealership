@@ -296,6 +296,44 @@ footer.site .link{min-height:44px}
 .about .vm-b{border-bottom:0;padding:26px 0 0}
 .about .cv{grid-template-columns:repeat(4,1fr);gap:0 22px}
 }
+.ov-alert,.ov-ok{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;border-radius:12px;padding:14px 16px;margin:0 0 16px;font-size:15px}
+.ov-alert{background:#FFF1D6;border:1px solid #F0C98A;color:#5A3800}
+.ov-ok{background:#E6F4EC;border:1px solid #BFE1CD;color:#0F5B36;justify-content:flex-start}
+.ov-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 16px}
+@media (min-width:760px){.ov-tiles{grid-template-columns:repeat(3,1fr)}}
+@media (min-width:1100px){.ov-tiles{grid-template-columns:repeat(6,1fr)}}
+.ov-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.ov-tile.warn{border-left:4px solid var(--orange)}
+.ov-l{font-size:13px;color:var(--mut);font-weight:600}
+.ov-v{font-family:'Big Shoulders Display',Impact,sans-serif;font-size:38px;line-height:1.05;font-weight:800;color:var(--navy);margin:4px 0 2px;white-space:nowrap}
+.ov-s{font-size:12.5px;color:var(--mut);line-height:1.35}
+.ov-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:1000px){.ov-grid{grid-template-columns:1fr 1fr}.ov-wide{grid-column:1/-1}}
+.ov-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 12px;min-width:0}
+.ov-card h3{font-family:'Big Shoulders Display',Impact,sans-serif;font-size:24px;letter-spacing:.01em;margin:0;color:var(--navy);text-transform:uppercase}
+.ov-card .hint{margin:2px 0 14px}
+.ov-chart{position:relative;height:210px;padding:12px 0 28px 30px}
+.ov-grid-l{position:absolute;left:30px;right:0;top:12px;bottom:28px}
+.ov-grid-l>div{position:absolute;left:0;right:0;border-top:1px solid #E3E8F0}
+.ov-grid-l span{position:absolute;left:-30px;top:-8px;width:24px;text-align:right;font-size:11.5px;color:var(--mut)}
+.ov-cols{position:relative;display:flex;height:100%;align-items:stretch}
+.ov-col{flex:1;padding:0 1px;position:relative;display:flex;justify-content:center;align-items:flex-end;outline-offset:2px;cursor:default}
+.ov-bar{display:block;width:100%;max-width:22px;background:var(--navy);border-radius:4px 4px 0 0;min-height:0;transition:background .12s}
+.ov-col:hover .ov-bar,.ov-col:focus-visible .ov-bar{background:var(--orange)}
+.ov-cv{position:absolute;left:0;right:0;text-align:center;font-size:12px;font-weight:700;color:var(--ink);display:block}
+.ov-d{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);font-size:11.5px;color:var(--mut);white-space:nowrap}
+.ov-hb{display:grid;grid-template-columns:92px 1fr 32px;gap:10px;align-items:center;padding:7px 0;outline-offset:2px;border-radius:6px}
+.ov-hn{font-size:14px;color:var(--ink)}
+.ov-ht{display:block;height:14px;background:#EEF2F8;border-radius:4px}
+.ov-hf{display:block;height:100%;background:var(--navy);border-radius:0 4px 4px 0}
+.ov-hb:hover .ov-hf,.ov-hb:focus-visible .ov-hf{background:var(--orange)}
+.ov-hv{font-weight:700;font-size:14px;text-align:right}
+.ov-tbl{margin:10px 0 4px;border-top:1px solid var(--line)}
+.ov-tbl summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--dk-orange);padding:10px 0;min-height:44px;display:flex;align-items:center}
+.ov-tip{position:fixed;display:none;z-index:80;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap}
+.ov-card .list{display:grid;gap:8px}
+@media (prefers-reduced-motion:reduce){.ov-bar{transition:none}}
+@media (max-width:600px){.ov-v{font-size:30px}.ov-tile{padding:12px 13px}.adm>.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.adm>.tabs::-webkit-scrollbar{display:none}.adm>.tabs .chip{flex:0 0 auto;white-space:nowrap}.ov-card{padding:16px 14px 8px}.ov-card h3{font-size:22px}.ov-hb{grid-template-columns:84px 1fr 28px}}
 </style>
 </head>
 <body>
@@ -503,7 +541,7 @@ $('#sf').addEventListener('submit',async e=>{e.preventDefault();
   ${r.reviewer_note?`<div class="msg info"><b>Note from our reviewer:</b><br>${esc(r.reviewer_note)}</div>`:''}</div>`;});}
 
 /* ---------- admin ---------- */
-const A={me:null,subs:[],staff:[],events:[],tab:'subs',filter:'all',q:'',open:null,edit:false,confirmDel:false};
+const A={me:null,subs:[],staff:[],events:[],tab:'overview',filter:'all',q:'',open:null,edit:false,confirmDel:false};
 async function viewAdmin(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){return adminLogin();}
@@ -543,6 +581,7 @@ function adminShell(){
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline"><h2 style="font-size:40px">Reviewer dashboard</h2><span style="color:var(--mut);font-size:14px">${esc(A.me.email)} · ${esc(A.me.role)}</span></div>
 <p class="hint" style="font-size:16px;margin:8px 0 0">This is where you review the cars sellers send in through the website. Open a submission to check the details and photos, then approve it with an offer, reject it, or ask the seller for more information. Sellers only see the status, the offer and the note you write.</p>
 <details class="help" ${helpOpen()?'open':''} id="helpbox"><summary>How this dashboard works</summary><dl>
+<dt>Overview tab</dt><dd>The big picture: how many cars need a decision, how many were approved or rejected, offer totals and recent activity.</dd>
 <dt>Pending</dt><dd>A new submission nobody has reviewed yet.</dd>
 <dt>Info needed</dt><dd>You asked the seller for more details. They see your note when they check their status.</dd>
 <dt>Approved</dt><dd>You accepted the car and set an offer. The seller sees the offer amount and can bring the car in.</dd>
@@ -551,12 +590,66 @@ function adminShell(){
 <dt>Staff tab (admins only)</dt><dd>Add or remove team members and choose what each person can do.</dd>
 <dt>Activity tab</dt><dd>A record of every decision and deletion, with who did it and when.</dd></dl></details>
 <div class="tabs" role="tablist">
+<button class="chip ${A.tab==='overview'?'on':''}" data-tab="overview" title="Totals, trends and what needs your attention">Overview</button>
 <button class="chip ${A.tab==='subs'?'on':''}" data-tab="subs" title="Cars sellers have submitted">Submissions (${A.subs.length})</button>
 ${A.me.role==='admin'?`<button class="chip ${A.tab==='staff'?'on':''}" data-tab="staff" title="Add or remove team members">Staff${pend?` (${pend} waiting)`:''}</button>`:''}
 <button class="chip ${A.tab==='log'?'on':''}" data-tab="log" title="History of decisions and deletions">Activity</button></div>
 <div id="pane"></div></div>`;
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;A.open=null;adminShell()});
-  if(A.tab==='subs')paneSubs();else if(A.tab==='staff')paneStaff();else paneLog();}
+  if(A.tab==='overview')paneOverview();else if(A.tab==='subs')paneSubs();else if(A.tab==='staff')paneStaff();else paneLog();}
+function paneOverview(){
+  const S=A.subs,n=k=>S.filter(s=>s.status===k).length;
+  const day=d=>new Date(d).toLocaleDateString('en-CA');
+  const lab=d=>d.toLocaleDateString('en-KE',{day:'numeric',month:'short'});
+  const days=[];for(let i=13;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);days.push(d)}
+  const byDay={};S.forEach(s=>{const k=day(s.created_at);byDay[k]=(byDay[k]||0)+1});
+  const series=days.map(d=>({d,c:byDay[day(d)]||0}));
+  const last7=series.slice(7).reduce((a,b)=>a+b.c,0),prev7=series.slice(0,7).reduce((a,b)=>a+b.c,0);
+  const maxc=Math.max(...series.map(x=>x.c)),lastMax=series.map(x=>x.c).lastIndexOf(maxc),top=maxc<=4?4:Math.ceil(maxc/4)*4;
+  const appr=S.filter(s=>s.status==='approved'&&s.offer_amount!=null);
+  const total=appr.reduce((a,s)=>a+Number(s.offer_amount),0),avg=appr.length?Math.round(total/appr.length):null;
+  const compact=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?(v/1e3).toFixed(v%1e3?1:0)+'K':String(v);
+  const delta=last7-prev7;
+  const tile=(l,v,sub,cls='')=>`<div class="ov-tile ${cls}"><div class="ov-l">${l}</div><div class="ov-v">${v}</div><div class="ov-s">${sub}</div></div>`;
+  const stat=[['pending','Pending'],['info_needed','Info needed'],['approved','Approved'],['rejected','Rejected']];
+  const smax=Math.max(1,...stat.map(([k])=>n(k)));
+  const makes={};S.forEach(s=>{const m=(s.make||'').trim();if(!m)return;const k=m.toLowerCase();makes[k]=makes[k]||{name:m.charAt(0).toUpperCase()+m.slice(1),c:0};makes[k].c++});
+  const mk=Object.values(makes).sort((a,b)=>b.c-a.c).slice(0,5),mmax=Math.max(1,...mk.map(x=>x.c));
+  const hbar=(rows,mx,unit)=>rows.map(([name,c])=>`<div class="ov-hb" tabindex="0" data-tip="${esc(name)}: ${c} ${unit(c)}" aria-label="${esc(name)}: ${c} ${unit(c)}"><span class="ov-hn">${esc(name)}</span><span class="ov-ht"><span class="ov-hf" style="width:${c?Math.max(2,c/mx*100):0}%"></span></span><span class="ov-hv">${c}</span></div>`).join('');
+  const car=c=>c===1?'car':'cars';
+  const table=(h,rows)=>`<details class="ov-tbl"><summary>View as table</summary><table class="tbl"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></details>`;
+  const pend=n('pending');
+  $('#pane').innerHTML=`
+${pend?`<div class="ov-alert"><span><b>${pend} ${car(pend)} waiting for review.</b> Sellers are waiting for an offer.</span><button class="btn sm" id="ov-go">Review pending</button></div>`:`<div class="ov-ok">You are all caught up. No cars are waiting for review.</div>`}
+<div class="ov-tiles">
+${tile('Pending review',pend,'Waiting for a decision',pend?'warn':'')}
+${tile('Waiting on seller',n('info_needed'),'You asked for more details')}
+${tile('Approved',n('approved'),'Offers made to sellers')}
+${tile('Rejected',n('rejected'),'Cars declined')}
+${tile('Offers approved',total?'KES '+compact(total):'KES 0',avg?'Average KES '+avg.toLocaleString('en-KE'):'No offers yet')}
+${tile('Last 7 days',last7,prev7||last7?`${delta>0?'+':''}${delta} compared with the 7 days before`:'No submissions yet')}
+</div>
+<div class="ov-grid">
+<section class="ov-card ov-wide"><h3>Submissions per day</h3><p class="hint">New cars sent in over the last 14 days. ${S.length} in total.</p>
+<div class="ov-chart" role="img" aria-label="Column chart of submissions per day for the last 14 days">
+<div class="ov-grid-l">${[top,top/2,0].map(v=>`<div style="bottom:${v/top*100}%"><span>${v}</span></div>`).join('')}</div>
+<div class="ov-cols">${series.map((x,i)=>`<div class="ov-col" tabindex="0" data-tip="${lab(x.d)}: ${x.c} ${x.c===1?'submission':'submissions'}" aria-label="${lab(x.d)}: ${x.c}">${x.c&&x.c===maxc&&i===lastMax?`<span class="ov-cv" style="bottom:calc(${x.c/top*100}% + 4px)">${x.c}</span>`:''}<span class="ov-bar" style="height:${x.c/top*100}%"></span><span class="ov-d">${i%3===1?lab(x.d):''}</span></div>`).join('')}</div></div>
+${table(['Date','Submissions'],series.map(x=>[lab(x.d),x.c]))}</section>
+<section class="ov-card"><h3>Where submissions stand</h3><p class="hint">All cars, by decision.</p>
+${hbar(stat.map(([k,l])=>[l,n(k)]),smax,car)}
+${table(['Status','Cars'],stat.map(([k,l])=>[l,n(k)]))}</section>
+<section class="ov-card"><h3>Most submitted makes</h3><p class="hint">The five makes sellers send in most.</p>
+${mk.length?hbar(mk.map(x=>[x.name,x.c]),mmax,car):`<div class="msg info">Makes appear here once sellers start submitting cars.</div>`}
+${mk.length?table(['Make','Cars'],mk.map(x=>[x.name,x.c])):''}</section>
+<section class="ov-card ov-wide"><h3>Latest submissions</h3><p class="hint">Tap a car to open it and make a decision.</p>
+<div class="list">${S.slice(0,5).map(s=>`<button class="item" data-goto="${s.id}"><span><span class="t">${esc([s.year,s.make,s.model].join(' '))}</span><br><span class="s">${esc(s.seller_name)} · ${esc(when(s.created_at))}</span></span><span>${s.offer_amount!=null?`<b>${esc(kes(s.offer_amount))}</b> `:''}${badge(s.status)}</span></button>`).join('')||`<div class="msg info">No submissions yet. When a seller fills in the form on the website, their car appears here.</div>`}</div></section>
+</div>`;
+  const g=$('#ov-go');if(g)g.onclick=()=>{A.tab='subs';A.filter='pending';A.open=null;adminShell()};
+  $('#pane').querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>{A.tab='subs';A.filter='all';A.q='';A.open=b.dataset.goto;adminShell()});
+  const tip=document.getElementById('ovtip')||document.body.appendChild(Object.assign(document.createElement('div'),{id:'ovtip',className:'ov-tip'}));
+  const show=el=>{tip.textContent=el.dataset.tip;tip.style.display='block';const r=el.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left+r.width/2-w/2))+'px';tip.style.top=Math.max(8,r.top-tip.offsetHeight-8)+'px'};
+  const hide=()=>{tip.style.display='none'};
+  $('#pane').querySelectorAll('[data-tip]').forEach(el=>{el.onmouseenter=()=>show(el);el.onmouseleave=hide;el.onfocus=()=>show(el);el.onblur=hide;el.onclick=()=>{show(el);setTimeout(hide,2200)}});}
 function paneSubs(){
   const cnt=k=>k==='all'?A.subs.length:A.subs.filter(s=>s.status===k).length;
   const q=A.q.toLowerCase();
