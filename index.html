@@ -615,10 +615,12 @@ $('#f').addEventListener('submit',async e=>{
       if(error)throw error;paths.push(p);}
     const {data,error}=await sb.rpc('fq_submit',{p:{id,year,make:v('make'),model:v('model'),trim:v('trim'),mileage,condition:v('condition'),vin:v('vin'),seller_name:v('seller_name'),phone:v('phone'),email:v('email'),notes:v('notes'),photo_paths:paths}});
     if(error)throw error;
+    sb.functions.invoke('fq-notify',{body:{ref:data,phone:v('phone')}}).catch(()=>{});
     $('#formcard').innerHTML=`<h3 style="font-size:32px">Request received</h3>
 <div class="msg ok">Thank you, ${esc(v('seller_name'))}. Our reviewer will check your car and get back to you, usually within a day.</div>
 <p style="margin:0">Your reference code:</p><div class="ref">${esc(data)}</div>
 <p style="color:var(--mut);line-height:1.6">Keep this code. Use it with your phone number to check your offer at any time.</p>
+<p style="color:var(--mut);line-height:1.6;margin-top:0">We are also emailing this to ${esc(v('email'))}. If you do not see it, check your spam folder.</p>
 <button class="btn" data-go="status">Check my offer</button>`;
   }catch(ex){err('Could not send your request: '+(ex.message||'please try again.'));btn.disabled=false;btn.textContent='Request my offer'}
 });}
