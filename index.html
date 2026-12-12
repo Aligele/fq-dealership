@@ -269,6 +269,14 @@ footer.site .link{min-height:44px}
 .help dt{break-after:avoid;margin:0}
 .help dd{margin:2px 0 12px;break-inside:avoid}
 @media (max-width:600px){.help dd{font-size:13px}.help{padding:0 14px}}
+@media (max-width:600px){
+.adm>.hint{display:none}
+.adm h2{font-size:30px;line-height:1}
+.help{margin-top:12px}
+.help summary{font-size:14px}
+.adm>.tabs{margin-top:14px}
+}
+.fl{color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:break-all}.fl:hover{color:var(--plate)}
 </style>
 </head>
 <body>
@@ -280,8 +288,8 @@ footer.site .link{min-height:44px}
 <main id="app"></main>
 <footer class="site"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between">
 <div><b>FQ DEALERSHIP</b><br>Quality used cars</div>
-<div><b>Visit us</b><br>[YOUR ADDRESS]<br>Mon–Sat, 9am–7pm</div>
-<div><b>Contact</b><br>Phone: [YOUR PHONE]<br>WhatsApp: [YOUR WHATSAPP]</div>
+<div><b>Opening hours</b><br>Mon–Sat, 9am–7pm</div>
+<div><b>Contact</b><br>Phone: <a class="fl" href="tel:+14033630449">+1 (403) 363-0449</a><br>WhatsApp: <a class="fl" href="https://wa.me/14033630449" target="_blank" rel="noopener">Chat with us</a><br>Email: <a class="fl" href="mailto:mire049@gmail.com">mire049@gmail.com</a></div>
 <div><button class="link" data-go="admin" style="color:#B7C3D6">Staff login</button></div>
 </div></footer>
 <div id="lb" class="lb hide"><img alt=""></div>
@@ -498,7 +506,7 @@ async function loadAll(){
   const s=await sb.from('fq_submissions').select('*').order('created_at',{ascending:false});A.subs=s.data||[];
   if(A.me.role==='admin'){const t=await sb.from('fq_staff').select('*').order('created_at');A.staff=t.data||[];}
   const ev=await sb.from('fq_events').select('*').order('created_at',{ascending:false}).limit(100);A.events=ev.data||[];}
-function helpOpen(){try{if(localStorage.getItem('fq_help_seen'))return false;localStorage.setItem('fq_help_seen','1')}catch(_){}return true}
+function helpOpen(){if(matchMedia('(max-width:700px)').matches)return false;try{if(localStorage.getItem('fq_help_seen'))return false;localStorage.setItem('fq_help_seen','1')}catch(_){}return true}
 function adminShell(){
   const cnt=k=>k==='all'?A.subs.length:A.subs.filter(s=>s.status===k).length;
   const pend=A.staff.filter(s=>s.role==='pending').length;
