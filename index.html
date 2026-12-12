@@ -277,6 +277,25 @@ footer.site .link{min-height:44px}
 .adm>.tabs{margin-top:14px}
 }
 .fl{color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:break-all}.fl:hover{color:var(--plate)}
+
+.about{background:#fff;border-top:1px solid var(--line)}
+.about .who{display:grid;gap:14px 56px;grid-template-columns:1fr}
+.about .who-t p{font-size:18px;line-height:1.6;color:var(--ink);margin:0 0 14px;max-width:62ch}
+.about .vm{display:grid;gap:0;grid-template-columns:1fr;margin:38px 0 0;border-top:2px solid var(--navy)}
+.about .vm-b{padding:22px 0;border-bottom:1px solid var(--line)}
+.about .vm-b h3,.about .cv-h{font-family:'Big Shoulders Display',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:30px;line-height:1;margin:0 0 10px;color:var(--navy)}
+.about .vm-b p{font-size:21px;line-height:1.45;margin:0;color:var(--ink);max-width:36ch;font-weight:500}
+.about .cv-h{margin:40px 0 6px}
+.about .cv{display:grid;gap:0;grid-template-columns:1fr;margin:0}
+.about .cv>div{padding:16px 0 16px 16px;border-left:4px solid var(--plate);margin:14px 0}
+.about .cv dt{font-weight:700;font-size:18px;margin:0 0 4px;color:var(--ink)}
+.about .cv dd{margin:0;color:var(--mut);font-size:15.5px;line-height:1.5}
+@media (min-width:860px){
+.about .who{grid-template-columns:minmax(220px,1fr) 2fr;align-items:start}
+.about .vm{grid-template-columns:1fr 1fr;gap:0 56px}
+.about .vm-b{border-bottom:0;padding:26px 0 0}
+.about .cv{grid-template-columns:repeat(4,1fr);gap:0 22px}
+}
 </style>
 </head>
 <body>
@@ -346,6 +365,25 @@ app.innerHTML=`
 <div class="line"></div>
 </div>
 </section>
+
+<section class="sec about" id="about"><div class="wrap">
+<div class="who">
+<h2>Who we are</h2>
+<div class="who-t"><p>FQ Dealership is a used-car dealership that buys and sells quality vehicles. We make selling simple: you send us your car's details and photos, we give you a fair offer, and we pay you once the car passes inspection.</p>
+<p>Every offer comes from a real person who reviews your car, not from an automatic quote. You always know where you stand, and you are never pressured to sell.</p></div>
+</div>
+<div class="vm">
+<div class="vm-b"><h3>Our vision</h3><p>To be the used-car dealership people trust first, where buying or selling a car is clear, fair and stress-free.</p></div>
+<div class="vm-b"><h3>Our mission</h3><p>To give every seller an honest offer and every buyer a quality car, with straight answers, clear prices and quick payment.</p></div>
+</div>
+<h3 class="cv-h">Our core values</h3>
+<dl class="cv">
+<div><dt>Honesty</dt><dd>We tell you what we see in your car and why we offer what we do.</dd></div>
+<div><dt>Fairness</dt><dd>Offers are based on the car's real condition, with the same rules for everyone.</dd></div>
+<div><dt>Quality</dt><dd>We inspect every car we buy, so what we sell is a car we stand behind.</dd></div>
+<div><dt>Respect</dt><dd>We value your time and treat every customer the way we would want to be treated.</dd></div>
+</dl>
+</div></section>
 
 <section class="sec" id="how"><div class="wrap">
 <h2>How selling works</h2>
@@ -473,35 +511,26 @@ async function viewAdmin(){
   $('#out').onclick=async()=>{await sb.auth.signOut();A.me=null;viewAdmin()};
   app.innerHTML=`<div class="wrap adm"><p>Loading…</p></div>`;
   let {data:me}=await sb.from('fq_staff').select('*').eq('user_id',session.user.id).maybeSingle();
-  if(!me){const ins=await sb.from('fq_staff').insert({user_id:session.user.id,email:session.user.email,role:'pending'}).select().maybeSingle();me=ins.data}
   A.me=me;
   if(!me||me.role==='pending')return adminPending(session);
   await loadAll();adminShell();}
-function adminLogin(mode='in'){
-  app.innerHTML=`<section class="sec"><div class="wrap" style="max-width:440px"><h2 style="margin-bottom:18px">${mode==='in'?'REVIEWER LOGIN':'CREATE STAFF ACCOUNT'}</h2>
+function adminLogin(){
+  app.innerHTML=`<section class="sec"><div class="wrap" style="max-width:440px"><h2 style="margin-bottom:18px">STAFF LOGIN</h2>
 <div class="card"><form id="lf" novalidate>
 <label class="l" for="le">Email</label><input class="fld" id="le" type="email" autocomplete="email" style="margin-bottom:14px">
-<label class="l" for="lp">Password</label><input class="fld" id="lp" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" style="margin-bottom:16px">
-<div id="lerr"></div><button class="btn" type="submit" style="width:100%">${mode==='in'?'Sign in':'Create account'}</button></form>
-<p style="margin:16px 0 0;font-size:14px;color:var(--mut)">${mode==='in'?'New staff member? <button class="link" id="sw">Create an account</button>':'Already have an account? <button class="link" id="sw">Sign in</button>'}</p></div></div></section>`;
-  $('#sw').onclick=()=>adminLogin(mode==='in'?'up':'in');
+<label class="l" for="lp">Password</label><input class="fld" id="lp" type="password" autocomplete="current-password" style="margin-bottom:16px">
+<div id="lerr"></div><button class="btn" type="submit" style="width:100%">Sign in</button></form>
+<p style="margin:16px 0 0;font-size:14px;color:var(--mut)">Staff accounts are created by an admin. If you need access or forgot your password, ask an admin.</p></div></div></section>`;
   $('#lf').addEventListener('submit',async e=>{e.preventDefault();
     const email=$('#le').value.trim(),password=$('#lp').value;const er=m=>$('#lerr').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;
-    if(!email||password.length<6)return er('Enter your email and a password of 6+ characters.');
-    if(mode==='in'){const {error}=await sb.auth.signInWithPassword({email,password});if(error)return er(error.message);return viewAdmin();}
-    const {data,error}=await sb.auth.signUp({email,password});if(error)return er(error.message);
-    if(!data.session)return $('#lerr').innerHTML=`<div class="msg ok">Account created. Check your email to confirm it, then sign in.</div>`;
+    if(!email||!password)return er('Enter your email and password.');
+    const {error}=await sb.auth.signInWithPassword({email,password});if(error)return er(error.message);
     viewAdmin();});}
 async function adminPending(session){
-  const {count}=await sb.rpc('fq_is_admin').then(r=>({count:r.data?1:0}));
-  app.innerHTML=`<section class="sec"><div class="wrap" style="max-width:520px"><h2>Waiting for approval</h2>
-<div class="card" style="margin-top:16px"><div class="msg info">Signed in as ${esc(session.user.email)}. An admin must approve your account before you can see submissions.</div>
-<p style="margin:18px 0 6px;font-weight:600">First time setting up?</p>
-<p style="margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.5">If you are the owner, enter the one-time setup code to become the admin.</p>
-<input class="fld" id="code" placeholder="Setup code" autocapitalize="characters" style="margin-bottom:12px"><div id="cerr"></div>
-<button class="btn" id="claim" style="width:100%">Become admin</button></div></div></section>`;
-  $('#claim').onclick=async()=>{const {data,error}=await sb.rpc('fq_claim_admin',{p_code:$('#code').value.trim().toUpperCase()});
-    if(error||!data)return $('#cerr').innerHTML=`<div class="msg err">Code not accepted, or an admin already exists.</div>`;viewAdmin();};}
+  app.innerHTML=`<section class="sec"><div class="wrap" style="max-width:520px"><h2>No staff access</h2>
+<div class="card" style="margin-top:16px"><div class="msg info">You are signed in as ${esc(session.user.email)}, but this account has not been given staff access. Ask an admin to add you from the Staff tab.</div>
+<button class="btn" id="out2" style="width:100%;margin-top:14px">Sign out</button></div></div></section>`;
+  $('#out2').onclick=async()=>{await sb.auth.signOut();A.me=null;viewAdmin()};}
 async function loadAll(){
   const s=await sb.from('fq_submissions').select('*').order('created_at',{ascending:false});A.subs=s.data||[];
   if(A.me.role==='admin'){const t=await sb.from('fq_staff').select('*').order('created_at');A.staff=t.data||[];}
@@ -600,9 +629,9 @@ function paneStaff(){
 <div><label class="l" for="ap">Password <span class="opt">(8+ characters)</span></label><input class="fld" id="ap" type="text" autocomplete="off"></div>
 <div><label class="l" for="ar">Role</label><select class="fld" id="ar"><option value="reviewer">Reviewer</option><option value="admin">Admin</option></select></div></div>
 <div id="aerr"></div><button class="btn" type="submit">Add staff member</button></form></div>
-<div class="help" style="padding:12px 18px;margin:0 0 14px"><b>What each role can do</b><dl style="margin:8px 0 0;display:grid;gap:8px"><div><b>Pending</b><div class="hint" style="margin:0">Created an account but cannot see anything yet. Waiting for an admin.</div></div><div><b>Reviewer</b><div class="hint" style="margin:0">Can view, approve, reject, edit and delete submissions.</div></div><div><b>Admin</b><div class="hint" style="margin:0">Everything a reviewer can do, plus add, remove and change roles of staff.</div></div></dl></div>
-<p class="sub" style="font-size:15px;margin:0 0 12px">People who create their own account on the Staff login page appear below as <b>pending</b>. Set their role to let them in. Removing someone takes away their access to this dashboard.</p>
-<div class="scroll"><table class="tbl"><thead><tr><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody>${A.staff.map(s=>`<tr><td>${esc(s.email)}${s.user_id===A.me.user_id?' (you)':''}</td><td>${s.user_id===A.me.user_id?esc(s.role):`<select class="fld" style="height:38px;width:auto" data-role="${s.user_id}">${['pending','reviewer','admin'].map(r=>`<option ${s.role===r?'selected':''}>${r}</option>`).join('')}</select>`}</td><td>${esc(when(s.created_at))}</td><td>${s.user_id===A.me.user_id?'':`<button class="link" data-rm="${s.user_id}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div><div id="serr"></div>`;
+<div class="help" style="padding:12px 18px;margin:0 0 14px"><b>What each role can do</b><dl style="margin:8px 0 0;display:grid;gap:8px"><div><b>Reviewer</b><div class="hint" style="margin:0">Can view, approve, reject, edit and delete submissions.</div></div><div><b>Admin</b><div class="hint" style="margin:0">Everything a reviewer can do, plus add, remove and change roles of staff.</div></div></dl></div>
+<p class="sub" style="font-size:15px;margin:0 0 12px">Only admins can create staff accounts. Staff cannot sign themselves up. Removing someone takes away their access to this dashboard.</p>
+<div class="scroll"><table class="tbl"><thead><tr><th>Email</th><th>Role</th><th>Joined</th><th></th></tr></thead><tbody>${A.staff.map(s=>`<tr><td>${esc(s.email)}${s.user_id===A.me.user_id?' (you)':''}</td><td>${s.user_id===A.me.user_id?esc(s.role):`<select class="fld" style="height:38px;width:auto" data-role="${s.user_id}">${['reviewer','admin'].map(r=>`<option ${s.role===r?'selected':''}>${r}</option>`).join('')}</select>`}</td><td>${esc(when(s.created_at))}</td><td>${s.user_id===A.me.user_id?'':`<button class="link" data-rm="${s.user_id}">Remove</button>`}</td></tr>`).join('')}</tbody></table></div><div id="serr"></div>`;
   $('#af').addEventListener('submit',async e=>{e.preventDefault();
     const er=(m,ok)=>$('#aerr').innerHTML=`<div class="msg ${ok?'ok':'err'}" role="alert">${esc(m)}</div>`;
     const email=$('#ae').value.trim(),password=$('#ap').value,role=$('#ar').value;
