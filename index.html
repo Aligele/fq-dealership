@@ -823,7 +823,7 @@ function adminShell(){
 <div class="tabs" role="tablist">
 <button class="chip ${A.tab==='overview'?'on':''}" data-tab="overview" title="Totals, trends and what needs your attention">Overview</button>
 <button class="chip ${A.tab==='subs'?'on':''}" data-tab="subs" title="Cars sellers have submitted">Submissions (${A.subs.length})</button>
-<button class="chip ${A.tab==='listings'?'on':''}" data-tab="listings" title="Cars you are selling to the public">For sale (${A.listings.filter(l=>l.status==='available'||l.status==='reserved').length})</button>
+<button class="chip ${A.tab==='listings'?'on':''}" data-tab="listings" title="Cars you are selling to the public">Post cars (${A.listings.filter(l=>l.status==='available'||l.status==='reserved').length})</button>
 <button class="chip ${A.tab==='inq'?'on':''}" data-tab="inq" title="Buyers who want one of your cars">Inquiries${A.inqs.filter(q=>q.status==='new').length?` (${A.inqs.filter(q=>q.status==='new').length} new)`:''}</button>
 ${A.me.role==='admin'?`<button class="chip ${A.tab==='staff'?'on':''}" data-tab="staff" title="Add or remove team members">Staff${pend?` (${pend} waiting)`:''}</button>`:''}
 <button class="chip ${A.tab==='log'?'on':''}" data-tab="log" title="History of decisions and deletions">Activity</button></div>
@@ -1009,7 +1009,7 @@ ${ed?`<button class="btn sm" data-lsave="${esc(l.id)}">Save changes</button><but
 :`<button class="btn sm light" data-ledit="${esc(l.id)}">Edit</button>${l.status!=='sold'?`<button class="btn sm light" data-lsold="${esc(l.id)}">Mark as sold</button>`:''}<a class="btn sm light" href="${esc(location.pathname)}#car/${esc(l.id)}" target="_blank" rel="noopener">View on site</a>
 ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remove it</button><button class="btn sm light" data-ldeln="1">Keep</button>`:`<button class="btn sm light" style="color:#B3261E" data-ldel="${esc(l.id)}">Remove</button>`}`}</div></div></div>`};
   const yr=new Date().getFullYear()+1;
-  const addBox=A.adding?`<div class="decide" id="addbox" style="margin-bottom:16px"><b>Add a car for sale</b>
+  const addBox=A.adding?`<div class="decide" id="addbox" style="margin-bottom:16px"><b>Post a car for sale</b>
 <p class="hint" style="margin:4px 0 10px">For any car you own and want to sell. It appears on the website under "Cars for sale" right away.</p>
 <div class="g"><div><label class="l" for="a-year">Year *</label><input class="fld" id="a-year" type="number" min="1980" max="${yr}" inputmode="numeric"></div>
 <div><label class="l" for="a-make">Make *</label><input class="fld" id="a-make" maxlength="40" placeholder="Toyota"></div>
@@ -1020,9 +1020,9 @@ ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remov
 <div><label class="l" for="a-price">Selling price (KES) *</label><input class="fld" id="a-price" type="number" min="1" step="1000" inputmode="numeric"></div></div>
 <label class="l" for="a-desc">Description <span class="opt">(shown to buyers)</span></label><textarea class="fld" id="a-desc" maxlength="2000" placeholder="Condition, service history, features."></textarea>
 <label class="l" for="a-photos">Photos <span class="opt">(up to 10, the first one is the cover)</span></label><input class="fld" id="a-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-<div id="a-err"></div><div class="row" style="margin-top:10px"><button class="btn sm" id="a-go">List this car for sale</button><button class="btn sm light" id="a-cancel">Cancel</button></div></div>`:`<div style="margin-bottom:14px"><button class="btn sm" id="a-open">+ Add a car for sale</button></div>`;
+<div id="a-err"></div><div class="row" style="margin-top:10px"><button class="btn sm" id="a-go">List this car for sale</button><button class="btn sm light" id="a-cancel">Cancel</button></div></div>`:`<div style="margin-bottom:14px"><button class="btn sm" id="a-open">+ Post a car for sale</button></div>`;
   $('#pane').innerHTML=flash+addBox+`<p class="hint" style="margin-top:0">Cars you are selling to the public. Cars marked Available or Reserved show on the website under "Cars for sale". Sold and Hidden cars are not shown. You can also list an approved submission from the Submissions tab.</p>`+
-    (A.listings.length?A.listings.map(row).join(''):`<div class="empty">Nothing is listed yet. Tap "Add a car for sale" above.</div>`);
+    (A.listings.length?A.listings.map(row).join(''):`<div class="empty">Nothing is listed yet. Tap "Post a car for sale" above.</div>`);
   const P=$('#pane'),on=(sel,fn)=>P.querySelectorAll(sel).forEach(fn);
   on('#a-open',b=>b.onclick=()=>{A.adding=true;paneListings()});
   on('#a-cancel',b=>b.onclick=()=>{A.adding=false;paneListings()});
