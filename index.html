@@ -765,7 +765,7 @@ $('#sf').addEventListener('submit',async e=>{e.preventDefault();
   ${r.reviewer_note?`<div class="msg info"><b>Note from our reviewer:</b><br>${esc(r.reviewer_note)}</div>`:''}</div>`;});}
 
 /* ---------- admin ---------- */
-const A={me:null,subs:[],staff:[],events:[],tab:'overview',filter:'all',q:'',open:null,edit:false,confirmDel:false,listings:[],inqs:[],qf:'new',ledit:null,ldel:null,qdel:null,flash:''};
+const A={me:null,subs:[],staff:[],events:[],tab:'overview',filter:'all',q:'',open:null,edit:false,confirmDel:false,listings:[],inqs:[],qf:'new',ledit:null,ldel:null,qdel:null,flash:'',adding:false};
 async function viewAdmin(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){return adminLogin();}
@@ -828,7 +828,7 @@ function adminShell(){
 ${A.me.role==='admin'?`<button class="chip ${A.tab==='staff'?'on':''}" data-tab="staff" title="Add or remove team members">Staff${pend?` (${pend} waiting)`:''}</button>`:''}
 <button class="chip ${A.tab==='log'?'on':''}" data-tab="log" title="History of decisions and deletions">Activity</button></div>
 <div id="pane"></div></div>`;
-  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;A.open=null;A.ledit=null;A.ldel=null;A.qdel=null;adminShell()});
+  app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;A.open=null;A.ledit=null;A.ldel=null;A.qdel=null;A.adding=false;adminShell()});
   if(A.tab==='overview')paneOverview();else if(A.tab==='subs')paneSubs();else if(A.tab==='listings')paneListings();else if(A.tab==='inq')paneInq();else if(A.tab==='staff')paneStaff();else paneLog();}
 function paneOverview(){
   const S=A.subs,n=k=>S.filter(s=>s.status===k).length;
@@ -1008,9 +1008,46 @@ ${ed?`<div class="g" style="margin-top:12px"><div><label class="l">Price (KES)</
 ${ed?`<button class="btn sm" data-lsave="${esc(l.id)}">Save changes</button><button class="btn sm light" data-lcancel="1">Cancel</button>`
 :`<button class="btn sm light" data-ledit="${esc(l.id)}">Edit</button>${l.status!=='sold'?`<button class="btn sm light" data-lsold="${esc(l.id)}">Mark as sold</button>`:''}<a class="btn sm light" href="${esc(location.pathname)}#car/${esc(l.id)}" target="_blank" rel="noopener">View on site</a>
 ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remove it</button><button class="btn sm light" data-ldeln="1">Keep</button>`:`<button class="btn sm light" style="color:#B3261E" data-ldel="${esc(l.id)}">Remove</button>`}`}</div></div></div>`};
-  $('#pane').innerHTML=flash+`<p class="hint" style="margin-top:0">Cars you are selling to the public. Cars marked Available or Reserved show on the website under "Cars for sale". Sold and Hidden cars are not shown. To add a car, open an approved submission and choose "List this car for sale".</p>`+
-    (A.listings.length?A.listings.map(row).join(''):`<div class="empty">Nothing is listed yet. Open the Submissions tab, choose an approved car and list it for sale.</div>`);
+  const yr=new Date().getFullYear()+1;
+  const addBox=A.adding?`<div class="decide" id="addbox" style="margin-bottom:16px"><b>Add a car for sale</b>
+<p class="hint" style="margin:4px 0 10px">For any car you own and want to sell. It appears on the website under "Cars for sale" right away.</p>
+<div class="g"><div><label class="l" for="a-year">Year *</label><input class="fld" id="a-year" type="number" min="1980" max="${yr}" inputmode="numeric"></div>
+<div><label class="l" for="a-make">Make *</label><input class="fld" id="a-make" maxlength="40" placeholder="Toyota"></div>
+<div><label class="l" for="a-model">Model *</label><input class="fld" id="a-model" maxlength="40" placeholder="Prado"></div>
+<div><label class="l" for="a-trim">Trim <span class="opt">(optional)</span></label><input class="fld" id="a-trim" maxlength="40"></div>
+<div><label class="l" for="a-mileage">Mileage (km)</label><input class="fld" id="a-mileage" type="number" min="0" inputmode="numeric"></div>
+<div><label class="l" for="a-cond">Condition</label><select class="fld" id="a-cond"><option value="">Select</option>${['Excellent','Good','Fair','Needs work'].map(c=>`<option>${c}</option>`).join('')}</select></div>
+<div><label class="l" for="a-price">Selling price (KES) *</label><input class="fld" id="a-price" type="number" min="1" step="1000" inputmode="numeric"></div></div>
+<label class="l" for="a-desc">Description <span class="opt">(shown to buyers)</span></label><textarea class="fld" id="a-desc" maxlength="2000" placeholder="Condition, service history, features."></textarea>
+<label class="l" for="a-photos">Photos <span class="opt">(up to 10, the first one is the cover)</span></label><input class="fld" id="a-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+<div id="a-err"></div><div class="row" style="margin-top:10px"><button class="btn sm" id="a-go">List this car for sale</button><button class="btn sm light" id="a-cancel">Cancel</button></div></div>`:`<div style="margin-bottom:14px"><button class="btn sm" id="a-open">+ Add a car for sale</button></div>`;
+  $('#pane').innerHTML=flash+addBox+`<p class="hint" style="margin-top:0">Cars you are selling to the public. Cars marked Available or Reserved show on the website under "Cars for sale". Sold and Hidden cars are not shown. You can also list an approved submission from the Submissions tab.</p>`+
+    (A.listings.length?A.listings.map(row).join(''):`<div class="empty">Nothing is listed yet. Tap "Add a car for sale" above.</div>`);
   const P=$('#pane'),on=(sel,fn)=>P.querySelectorAll(sel).forEach(fn);
+  on('#a-open',b=>b.onclick=()=>{A.adding=true;paneListings()});
+  on('#a-cancel',b=>b.onclick=()=>{A.adding=false;paneListings()});
+  on('#a-go',go=>go.onclick=async()=>{
+    const V=id=>P.querySelector('#'+id).value.trim(),er=m=>P.querySelector('#a-err').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;
+    P.querySelector('#a-err').innerHTML='';
+    const year=Number(V('a-year')),price=Number(V('a-price')),mv=V('a-mileage'),mileage=mv===''?null:Number(mv);
+    if(!(year>=1980&&year<=yr))return er('Enter a valid year.');
+    if(!V('a-make')||!V('a-model'))return er('Enter the make and model.');
+    if(!(price>0))return er('Enter the selling price.');
+    if(mileage!==null&&!(mileage>=0))return er('Mileage must be zero or more.');
+    const files=[...P.querySelector('#a-photos').files].slice(0,10);
+    if(files.some(f=>!/^image\/(jpeg|png|webp)$/.test(f.type)))return er('Photos must be JPG, PNG or WebP.');
+    if(!files.length&&!confirm('No photos added. List this car without photos?'))return;
+    go.disabled=true;const lid=crypto.randomUUID(),up=[];
+    try{
+      for(let i=0;i<files.length;i++){
+        go.textContent=`Uploading photo ${i+1} of ${files.length}…`;
+        const clean=await cleanPhoto(files[i]),path=`${lid}/${i+1}.jpg`;
+        const {error:ue}=await sb.storage.from('fq-listings').upload(path,clean,{contentType:'image/jpeg'});if(ue)throw ue;up.push(path)}
+      go.textContent='Listing…';
+      const {error}=await sb.from('fq_listings').insert({id:lid,year,make:V('a-make'),model:V('a-model'),trim:V('a-trim')||null,mileage,condition:V('a-cond')||null,description:V('a-desc')||null,price,photo_paths:up});
+      if(error)throw error;
+    }catch(ex){if(up.length)await sb.storage.from('fq-listings').remove(up);go.disabled=false;go.textContent='List this car for sale';return er(ex.message||'Could not list the car. Please try again.')}
+    A.adding=false;A.flash='The car is now listed for sale. Buyers can see it on the website.';await loadAll();adminShell()});
   on('[data-ledit]',b=>b.onclick=()=>{A.ledit=b.dataset.ledit;A.ldel=null;paneListings()});
   on('[data-lcancel]',b=>b.onclick=()=>{A.ledit=null;paneListings()});
   on('[data-ldel]',b=>b.onclick=()=>{A.ldel=b.dataset.ldel;paneListings()});
