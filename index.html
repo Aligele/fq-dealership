@@ -896,7 +896,7 @@ ${mode==='forgot'?`<p style="margin:14px 0 0;font-size:14px"><button class="link
     const b=$('#ab'),label=b.textContent;b.disabled=true;b.textContent='Please wait…';
     try{
       if(mode==='in'){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
-      if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm}}});if(error)throw error;
+      if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
         if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('An account with this email already exists. Sign in instead.');
         if(data.session){ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
         b.disabled=false;b.textContent=label;return ok('Account created. We sent a link to '+em+'. Open it to confirm your email, then sign in.')}
