@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sell Your Car for Cash | FQ Dealership – Quality Used Cars</title>
-<meta name="description" content="Sell your car to FQ Dealership. Submit your car's details and photos online, get a fair offer, and sell in one visit. Quality used cars bought and sold.">
+<title>Buy and Sell Used Cars | FQ Dealership</title>
+<meta name="description" content="Buy and sell used cars with real people. Browse cars from owners and FQ Dealership, rate cars, post your own car, or get a cash offer in one visit.">
 <link rel="canonical" href="https://fqusedcars.com/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FQ Dealership">
-<meta property="og:title" content="Sell Your Car in One Visit | FQ Dealership">
-<meta property="og:description" content="Tell us about your car, get a fair offer, and sell it in one visit.">
+<meta property="og:title" content="Buy and Sell Used Cars | FQ Dealership">
+<meta property="og:description" content="Browse cars from owners and a dealership, rate cars, post your own, or get a cash offer.">
 <meta property="og:url" content="https://fqusedcars.com/">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0E2038">
@@ -448,7 +448,7 @@ nav.site .sm2{display:none}
 .pick input{position:absolute;top:6px;left:6px;width:20px;height:20px;accent-color:var(--orange)}
 .pick input:checked+img{border-color:var(--orange)}
 .bdg{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:700}
-.l-available{background:#DDF3E6;color:#0F5B36}.l-reserved{background:#FFF1D6;color:#7A4B00}.l-sold{background:#E3E7EE;color:#3B4659}.l-hidden{background:#EEE;color:#555}
+.l-pending{background:#FFE3CF;color:#7A3500}.l-rejected{background:#FBE0DD;color:#8A1C14}.l-available{background:#DDF3E6;color:#0F5B36}.l-reserved{background:#FFF1D6;color:#7A4B00}.l-sold{background:#E3E7EE;color:#3B4659}.l-hidden{background:#EEE;color:#555}
 .q-new{background:#FFE3CF;color:#7A3500}.q-contacted{background:#E1EAFB;color:#1D3F8A}.q-closed{background:#E3E7EE;color:#3B4659}
 /* ===== v6 premium ===== */
 :root{--gold:#E7B93E;--gold-d:#B8891B;--deep:#08111F;--navy2:#13294A;--sh-3:0 30px 60px -28px rgba(8,17,31,.55);--sh-card:0 1px 2px rgba(14,32,56,.06),0 14px 32px -20px rgba(14,32,56,.35)}
@@ -574,19 +574,62 @@ header.site{background:#0A1426}
 html{scroll-padding-bottom:84px}
 .opt{color:#5E6E88}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){.makes li,.ov-v{-webkit-text-fill-color:currentColor;color:var(--navy)}}
+/* ===== v7 community marketplace ===== */
+.stars{color:var(--gold-d);letter-spacing:1px;white-space:nowrap;font-size:15px}
+.stars i{font-style:normal;color:#CBD3E1}
+.carc .rt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);margin-top:2px}
+.carc .rt b{color:var(--ink)}.carc .norate{font-size:13px;color:#667792}
+.carc .tag.dl{left:auto;right:10px;background:var(--gold);color:var(--ink);border-color:transparent}
+.rt-sum{display:inline-flex;gap:8px;align-items:center;margin-top:8px;color:var(--mut);text-decoration:none;font-size:15px}
+.rt-sum b{color:var(--ink)}.rt-sum:hover{text-decoration:underline}
+.sellerbox{padding:22px;box-shadow:0 10px 30px -18px rgba(14,32,56,.35);border:1.5px solid var(--line)}
+.sl-who{display:flex;gap:12px;align-items:center;margin-top:12px}
+.sl-who .av{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font:800 24px 'Big Shoulders Display',sans-serif;flex:none}
+.sl-who div span{display:block;font-size:14px;color:var(--mut)}
+.btn.wabtn{background:#157A4A;color:#fff;box-shadow:none}
+.tips{margin-top:18px;padding:14px 16px;background:var(--bg);border-radius:12px;font-size:14px;color:var(--mut)}
+.tips b{color:var(--ink)}.tips ul{margin:6px 0 10px;padding-left:18px}.tips li{margin:2px 0}
+.tips .fl2{color:var(--mut);font-size:13.5px}
+body.usercar .wafab{display:none}
+.revs{margin-top:36px;padding-top:28px;border-top:1px solid var(--line)}
+.rv-top{display:flex;flex-wrap:wrap;gap:20px 44px;align-items:center;margin:14px 0 18px}
+.rv-big{display:flex;flex-direction:column;gap:2px}.rv-big b{font:800 60px/1 'Big Shoulders Display',sans-serif;color:var(--navy)}.rv-big span{font-size:14px;color:var(--mut)}
+.rv-dist{flex:1 1 240px;max-width:380px;display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:28px 1fr 24px;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.bar i{height:8px;background:var(--tint);border-radius:4px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--gold-d)}
+.revform{background:var(--bg);border-radius:16px;padding:18px;margin:12px 0 20px}
+.starpick{display:flex;gap:2px;margin-top:4px}
+.starpick button{background:none;border:0;font-size:38px;line-height:1;color:#B9C3D6;cursor:pointer;padding:0;min-width:44px;min-height:44px}
+.starpick button.on{color:var(--gold-d)}.starpick button:hover{color:var(--gold)}
+.starpick button:focus-visible{outline:3px solid var(--navy);outline-offset:2px;border-radius:8px}
+.rv{padding:14px 0;border-bottom:1px solid var(--line)}
+.rv-h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}.rv-h span:last-child{color:var(--mut);font-size:13px;margin-left:auto}
+.rv p{margin:6px 0 0;white-space:pre-wrap;line-height:1.6}
+nav.site .btn.acct{gap:6px}
+.mkhow{background:#fff;border-top:1px solid var(--line)}
+.steps3{list-style:none;counter-reset:s;display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));padding:0;margin:30px 0 0}
+.steps3 li{background:linear-gradient(180deg,#fff,#F6F8FC);border:1px solid rgba(14,32,56,.1);border-radius:20px;padding:22px 22px 24px;counter-increment:s;box-shadow:var(--sh-card)}
+.steps3 li::before{content:counter(s);display:block;font:800 40px/1 'Big Shoulders Display',sans-serif;color:var(--orange);margin-bottom:8px}
+.steps3 b{display:block;font:800 24px/1.1 'Big Shoulders Display',sans-serif;text-transform:uppercase;color:var(--navy);margin-bottom:6px}
+.steps3 span{color:var(--mut)}
+.mk-tools{align-items:center}
+@media (max-width:600px){.mk-tools .fld{flex:1 1 140px;min-width:0}.rv-big b{font-size:48px}}
+.hero h1{font-size:clamp(46px,6.6vw,80px)}
+@media (max-width:600px){.hero h1{font-size:clamp(38px,11.4vw,56px)}}
+.lrow .lb2 .sm-b{font-size:inherit;font-weight:700}
 </style>
 </head>
 <body>
 <div class="topbar">Mon–Sat, 9am–7pm <b>CASH DEALS WELCOME</b></div>
 <header class="site"><div class="wrap">
 <button class="brand" data-go=""><span class="logo" aria-hidden="true">FQ</span><span><span class="n">FQ DEALERSHIP</span><span class="t">QUALITY USED CARS</span></span></button>
-<div class="hl" id="hl"><button data-scroll="how">How it works</button><button data-scroll="about">About us</button><button data-scroll="faq">FAQ</button></div>
+<div class="hl" id="hl"><button data-scroll="how">How it works</button><button data-scroll="about">About us</button><button data-scroll="faq">FAQ</button><button data-go="status">Check my offer</button></div>
 <nav class="site" id="nav"></nav>
 </div></header>
 <main id="app"></main>
 <footer class="site"><div class="wrap"><div class="fgrid">
 <div><div class="fb">FQ DEALERSHIP</div><p style="margin:0;max-width:34ch">Quality used cars. We buy your car for cash and sell checked cars to the public.</p></div>
-<div><h4>Visit us</h4>Mon–Sat, 9am–7pm<br><a class="fl" href="#cars" data-go="cars">Cars for sale</a><br><a class="fl" href="#status" data-go="status">Check my offer</a></div>
+<div><h4>Visit us</h4>Mon–Sat, 9am–7pm<br><a class="fl" href="#cars" data-go="cars">Cars for sale</a><br><a class="fl" href="#post" data-go="post">Post a car</a><br><a class="fl" href="#status" data-go="status">Check my cash offer</a></div>
 <div><h4>Contact</h4>Phone: <a class="fl" href="tel:+14033630449">+1 (403) 363-0449</a><br>WhatsApp: <a class="fl" href="https://wa.me/14033630449" target="_blank" rel="noopener">Chat with us</a><br>Email: <a class="fl" href="mailto:mire049@gmail.com">mire049@gmail.com</a></div>
 </div><div class="fine"><span>© <span id="yr"></span> FQ Dealership. All rights reserved.</span><button class="link" data-go="admin" style="color:#7F8FA8;text-decoration:none">Staff login</button></div></div></footer>
 <a class="wafab" href="https://wa.me/14033630449" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.27-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3.13.89.9-3.05-.2-.31A8.2 8.2 0 1 1 12.04 20.1Zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.56.12-.16.25-.64.8-.78.97-.14.16-.29.18-.54.06a6.7 6.7 0 0 1-3.3-2.88c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.56-1.35-.77-1.85-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.84-.86 2.05 0 1.2.88 2.37 1 2.54.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28Z"/></svg><span>WhatsApp us</span></a>
@@ -618,10 +661,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 window.addEventListener('hashchange',route);
 let RT=0;
 function route(){RT++;const h=location.hash.replace('#','');
-  $('#nav').innerHTML=`<button class="btn sm ghost" data-go="cars"><span class="lg">Cars for sale</span><span class="sm2">Cars</span></button><button class="btn sm ghost" data-go="status"><span class="lg">Check my offer</span><span class="sm2">My offer</span></button>`;document.body.dataset.route=h==='cars'||h.startsWith('car/')?'cars':(h||'home');
-  document.title='Sell Your Car for Cash | FQ Dealership – Quality Used Cars';
+  document.body.classList.remove('usercar');
+  document.body.dataset.route=h==='cars'||h.startsWith('car/')?'cars':(h||'home');renderNav();
+  document.title='Buy and Sell Used Cars | FQ Dealership';
   if(h==='cars')return viewCars();
   if(h.startsWith('car/'))return viewCar(h.slice(4));
+  if(h==='login')return viewLogin();
+  if(h==='reset')return viewLogin('reset');
+  if(h==='post')return viewPost();
+  if(h==='my')return viewMy();
   if(h==='status')return viewStatus();
   if(h==='admin')return viewAdmin();
   viewHome();}
@@ -632,12 +680,12 @@ app.innerHTML=`
 <section class="hero"><div class="wrap">
 <div class="hero-grid">
 <div class="hero-copy">
-<h1>Sell your car<br>in one visit.</h1>
-<p class="lead">Tell us about your vehicle and send a few photos. We come back with a fair, no-obligation offer. Bring it in, we inspect it, and you get paid the same day.</p>
-<div class="row"><button class="btn big ghost" data-scroll="how">How it works</button></div>
+<h1>Buy and sell<br>cars with<br>real people.</h1>
+<p class="lead">Browse cars from owners and from our dealership, then call or WhatsApp the seller. Selling? Post your car for buyers to see, or get a cash offer from us in one visit.</p>
+<div class="row"><button class="btn big" data-go="cars">Browse cars</button><button class="btn big ghost" data-go="post">Post your car</button></div>
 </div>
 <form class="plate" id="qs" aria-labelledby="qs-t">
-<p class="plate-t" id="qs-t">Start your offer</p>
+<p class="plate-t" id="qs-t">Get a cash offer</p>
 <div class="plate-g">
 <div class="pf pf-y"><label for="qs-year">Year</label><input id="qs-year" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="2019"></div>
 <div class="pf pf-m"><label for="qs-make">Make</label><input id="qs-make" list="qs-makes" autocomplete="off" placeholder="Toyota"></div>
@@ -670,6 +718,16 @@ app.innerHTML=`
 </section>
 
 <div id="home-cars"></div>
+<section class="sec mkhow" id="market-how"><div class="wrap">
+<h2>Sell your car to other people</h2>
+<p class="sub">Post your car yourself and deal directly with buyers. We check every post before it goes live.</p>
+<ol class="steps3">
+<li><b>Post your car</b><span>Create an account, add photos and details, and set your price.</span></li>
+<li><b>We check it</b><span>Our team reviews the post, usually within a day, and publishes it.</span></li>
+<li><b>Buyers contact you</b><span>People call or WhatsApp you directly. You agree the sale between you.</span></li>
+</ol>
+<div class="row" style="margin-top:26px"><button class="btn big" data-go="post">Post your car</button><button class="btn big light" data-go="cars">Browse cars</button></div>
+</div></section>
 <section class="sec" id="how"><div class="wrap">
 <h2>How selling works</h2>
 <p class="sub">From telling us about your car to cash in hand, usually within a day or two.</p>
@@ -798,67 +856,242 @@ $('#f').addEventListener('submit',async e=>{
   }catch(ex){err('Could not send your request: '+(ex.message||'please try again.'));btn.disabled=false;btn.textContent='Request my offer'}
 });}
 
+/* ---------- accounts ---------- */
+let ME=null,NEXT='';
+const RATE={};
+const person='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>';
+const stars=n=>{n=Math.max(0,Math.min(5,Math.round(n||0)));return `<span class="stars" aria-hidden="true">${'★'.repeat(n)}<i>${'★'.repeat(5-n)}</i></span>`};
+function renderNav(){
+  if(document.body.dataset.route==='admin')return;
+  $('#nav').innerHTML=`<button class="btn sm ghost" data-go="cars"><span class="lg">Cars for sale</span><span class="sm2">Cars</span></button><button class="btn sm ghost" data-go="post"><span class="lg">Post a car</span><span class="sm2">Post</span></button>`+
+   (ME?`<button class="btn sm acct" data-go="my" aria-label="My cars">${person}<span class="lg">My cars</span></button>`:`<button class="btn sm acct" data-go="login" aria-label="Sign in">${person}<span class="lg">Sign in</span></button>`)}
+sb.auth.onAuthStateChange((ev,s)=>{ME=s?s.user:null;renderNav();if(ev==='PASSWORD_RECOVERY')go('reset')});
+const READY=sb.auth.getSession().then(({data})=>{if(data&&data.session&&!ME){ME=data.session.user;renderNav()}}).catch(()=>{});
+const authName=()=>ME&&ME.user_metadata&&ME.user_metadata.full_name||'';
+async function viewLogin(mode){
+  await READY;mode=mode||'in';document.title='Sign in | FQ Dealership';
+  if(ME&&mode!=='reset'){const n=NEXT||'my';NEXT='';return go(n)}
+  const T={in:'Sign in',up:'Create your account',forgot:'Reset your password',reset:'Choose a new password'};
+  const tabs=mode==='in'||mode==='up'?`<div class="tabs" style="margin:0 0 16px"><button type="button" class="chip ${mode==='in'?'on':''}" data-m="in">Sign in</button><button type="button" class="chip ${mode==='up'?'on':''}" data-m="up">Create account</button></div>`:'';
+  app.innerHTML=`<section class="sec"><div class="wrap" style="max-width:460px"><h2 style="margin-bottom:8px">${T[mode]}</h2>
+<p class="sub" style="margin:0 0 18px;font-size:16px">${mode==='up'?'An account lets you post cars, rate cars and manage your posts.':mode==='forgot'?'We will email you a link to choose a new password.':mode==='reset'?'Enter the new password you want to use.':'Sign in to post a car, rate a car or manage your posts.'}</p>
+<div class="card">${tabs}<form id="af" novalidate>
+${mode==='up'?`<label class="l" for="an">Your name *</label><input class="fld" id="an" autocomplete="name" maxlength="40" style="margin-bottom:14px">`:''}
+${mode!=='reset'?`<label class="l" for="ae">Email *</label><input class="fld" id="ae" type="email" autocomplete="email" style="margin-bottom:14px">`:''}
+${mode==='in'||mode==='up'||mode==='reset'?`<label class="l" for="ap">${mode==='reset'?'New password':'Password'} *${mode!=='in'?' <span class="opt">(8 characters or more)</span>':''}</label><input class="fld" id="ap" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" style="margin-bottom:16px">`:''}
+<div id="aerr"></div><button class="btn" type="submit" style="width:100%" id="ab">${mode==='in'?'Sign in':mode==='up'?'Create account':mode==='forgot'?'Send reset link':'Save password'}</button></form>
+${mode==='in'?`<p style="margin:14px 0 0;font-size:14px"><button class="link" data-m="forgot">Forgot your password?</button></p>`:''}
+${mode==='forgot'?`<p style="margin:14px 0 0;font-size:14px"><button class="link" data-m="in">Back to sign in</button></p>`:''}
+</div></div></section>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>viewLogin(b.dataset.m));
+  const er=m=>$('#aerr').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`,ok=m=>$('#aerr').innerHTML=`<div class="msg ok" role="status">${esc(m)}</div>`;
+  $('#af').addEventListener('submit',async e=>{e.preventDefault();$('#aerr').innerHTML='';
+    const em=$('#ae')?$('#ae').value.trim():'',pw=$('#ap')?$('#ap').value:'',nm=$('#an')?$('#an').value.trim():'';
+    if(mode!=='reset'&&!/^\S+@\S+\.\S+$/.test(em))return er('Enter a valid email address.');
+    if(mode==='up'&&nm.length<2)return er('Enter your name.');
+    if(mode==='in'&&!pw)return er('Enter your password.');
+    if((mode==='up'||mode==='reset')&&pw.length<8)return er('Password must be at least 8 characters.');
+    const b=$('#ab'),label=b.textContent;b.disabled=true;b.textContent='Please wait…';
+    try{
+      if(mode==='in'){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
+      if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm}}});if(error)throw error;
+        if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('An account with this email already exists. Sign in instead.');
+        if(data.session){ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
+        b.disabled=false;b.textContent=label;return ok('Account created. We sent a link to '+em+'. Open it to confirm your email, then sign in.')}
+      if(mode==='forgot'){const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(error)throw error;b.disabled=false;b.textContent=label;return ok('If an account exists for '+em+', a reset link is on its way. Check your spam folder too.')}
+      if(mode==='reset'){const {error}=await sb.auth.updateUser({password:pw});if(error)throw error;return go('my')}
+    }catch(ex){b.disabled=false;b.textContent=label;er(/invalid login/i.test(ex.message||'')?'Wrong email or password. Please try again.':/not confirmed/i.test(ex.message||'')?'Please confirm your email first. Open the link we sent you.':(ex.message||'Something went wrong. Please try again.'))}})}
+
+/* ---------- post a car (members) ---------- */
+const CONDS=['Excellent','Good','Fair','Needs work'];
+async function viewPost(){
+  document.title='Post a car for sale | FQ Dealership';await READY;
+  if(!ME){NEXT='post';return go('login')}
+  let phone='';try{phone=localStorage.getItem('fq_phone')||''}catch(_){}
+  const yr=new Date().getFullYear()+1;
+  app.innerHTML=`<section class="sec" style="padding-top:28px"><div class="wrap" style="max-width:760px"><button class="back" data-go="cars">← All cars</button>
+<h2>Post a car for sale</h2><p class="sub" style="margin:8px 0 22px">Add clear photos and honest details. Our team checks every car before it goes live, usually within a day. Buyers will call or WhatsApp you directly.</p>
+<div class="card"><form id="pf" novalidate>
+<span class="sect" style="margin-top:0">The car</span>
+<div class="g"><div><label class="l" for="p-year">Year *</label><input class="fld" id="p-year" inputmode="numeric" maxlength="4" placeholder="2019"></div>
+<div><label class="l" for="p-make">Make *</label><input class="fld" id="p-make" list="qs-makes" maxlength="40" placeholder="Toyota"></div>
+<div><label class="l" for="p-model">Model *</label><input class="fld" id="p-model" maxlength="40" placeholder="Corolla"></div>
+<div><label class="l" for="p-trim">Trim <span class="opt">(optional)</span></label><input class="fld" id="p-trim" maxlength="40" placeholder="XLE"></div></div>
+<div class="g"><div><label class="l" for="p-mileage">Mileage (km) *</label><input class="fld" id="p-mileage" inputmode="numeric" placeholder="62000"></div>
+<div><label class="l" for="p-cond">Condition *</label><select class="fld" id="p-cond"><option value="">Select</option>${CONDS.map(c=>`<option>${c}</option>`).join('')}</select></div>
+<div><label class="l" for="p-price">Asking price (KES) *</label><input class="fld" id="p-price" inputmode="numeric" placeholder="1850000"></div></div>
+<label class="l" for="p-desc">Description <span class="opt">(service history, features, why you are selling)</span></label><textarea class="fld" id="p-desc" maxlength="2000" style="margin-bottom:14px"></textarea>
+<span class="sect">Photos</span>
+<div class="drop"><input id="p-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple style="max-width:100%"><p class="hint" style="margin:8px 0 0">Add 1 to 8 photos: outside, inside, dashboard and odometer. The first photo is the cover.</p><div class="thumbs" id="p-th"></div></div>
+<span class="sect">Your contact details</span>
+<div class="msg info" style="margin-top:0">Your name, town and phone number are shown to buyers on your listing so they can call or WhatsApp you.</div>
+<div class="g"><div><label class="l" for="p-name">Your name *</label><input class="fld" id="p-name" autocomplete="name" maxlength="60" value="${esc(authName())}"></div>
+<div><label class="l" for="p-phone">Phone / WhatsApp *</label><input class="fld" id="p-phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" value="${esc(phone)}"></div>
+<div><label class="l" for="p-loc">Town / area *</label><input class="fld" id="p-loc" maxlength="80" placeholder="Nairobi, Westlands"></div></div>
+<div id="perr"></div><button class="btn big" type="submit" id="pb" style="width:100%">Send for review</button></form></div></div></section>`;
+  if(!$('#qs-makes'))app.insertAdjacentHTML('beforeend','<datalist id="qs-makes"><option value="Toyota"><option value="Nissan"><option value="Honda"><option value="Subaru"><option value="Mazda"><option value="Mitsubishi"><option value="Suzuki"><option value="Isuzu"><option value="Volkswagen"><option value="Mercedes-Benz"><option value="BMW"><option value="Land Rover"></datalist>');
+  const files=()=>[...$('#p-photos').files].slice(0,8);
+  $('#p-photos').onchange=()=>{const th=$('#p-th');th.innerHTML='';files().forEach(f=>{const i=document.createElement('img');i.alt='';i.src=URL.createObjectURL(f);i.onload=()=>URL.revokeObjectURL(i.src);th.appendChild(i)})};
+  $('#pf').addEventListener('submit',async e=>{e.preventDefault();
+    const v=id=>$('#'+id).value.trim(),er=m=>{$('#perr').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;$('#perr').scrollIntoView({block:'center'})};$('#perr').innerHTML='';
+    const year=parseInt(v('p-year'),10),mileage=parseInt(v('p-mileage').replace(/[^\d]/g,''),10),price=parseInt(v('p-price').replace(/[^\d]/g,''),10),fl=files();
+    if(!(year>=1950&&year<=yr))return er('Enter a valid 4-digit year.');
+    if(!v('p-make')||!v('p-model'))return er('Enter the make and model.');
+    if(!(mileage>=0))return er('Enter the mileage in km.');
+    if(!v('p-cond'))return er('Select the condition.');
+    if(!(price>0))return er('Enter your asking price.');
+    if(!fl.length)return er('Add at least one photo.');
+    if(fl.some(f=>!/^image\/(jpeg|png|webp)$/.test(f.type)))return er('Photos must be JPG, PNG or WebP.');
+    if(v('p-name').length<2)return er('Enter your name.');
+    if(v('p-phone').replace(/\D/g,'').length<7)return er('Enter a valid phone number.');
+    if(!v('p-loc'))return er('Enter your town or area.');
+    const b=$('#pb');b.disabled=true;const lid=crypto.randomUUID(),up=[];
+    try{
+      for(let i=0;i<fl.length;i++){b.textContent=`Uploading photo ${i+1} of ${fl.length}…`;
+        const clean=await cleanPhoto(fl[i]),path=`u/${ME.id}/${lid}/${i+1}.jpg`;
+        const {error}=await sb.storage.from('fq-listings').upload(path,clean,{contentType:'image/jpeg'});if(error)throw error;up.push(path)}
+      b.textContent='Sending…';
+      const {error}=await sb.from('fq_listings').insert({id:lid,year,make:v('p-make'),model:v('p-model'),trim:v('p-trim')||null,mileage,condition:v('p-cond'),description:v('p-desc')||null,price,photo_paths:up,seller_name:v('p-name'),seller_phone:v('p-phone'),location:v('p-loc'),source:'user',status:'pending'});
+      if(error)throw error;
+      try{localStorage.setItem('fq_phone',v('p-phone'))}catch(_){}
+      MYFLASH='Thank you. Your car was sent for review. We will publish it once it is approved, usually within a day.';go('my');
+    }catch(ex){if(up.length)await sb.storage.from('fq-listings').remove(up);b.disabled=false;b.textContent='Send for review';er(ex.message||'Could not post your car. Please try again.')}})}
+
+/* ---------- my cars ---------- */
+let MYFLASH='',MYEDIT=null,MYDEL=null;
+const MYST={pending:['Waiting for review','l-reserved'],available:['Live','l-available'],reserved:['Reserved','l-reserved'],sold:['Sold','l-sold'],rejected:['Not approved','q-new'],hidden:['Hidden','l-hidden']};
+async function viewMy(){
+  document.title='My cars | FQ Dealership';await READY;
+  if(!ME){NEXT='my';return go('login')}
+  const rt=RT;app.innerHTML=`<section class="sec"><div class="wrap"><p class="sub">Loading…</p></div></section>`;
+  const [{data,error},_r]=await Promise.all([sb.from('fq_listings').select('id,year,make,model,trim,mileage,condition,description,price,photo_paths,status,created_at,seller_name,seller_phone,location,source').eq('created_by',ME.id).eq('source','user').order('created_at',{ascending:false}),loadRates()]);
+  if(rt!==RT)return;
+  const fl=MYFLASH;MYFLASH='';const rows=data||[];
+  const row=l=>{const p=(l.photo_paths||[])[0],st=MYST[l.status]||[l.status,'l-hidden'],ed=MYEDIT===l.id,r=RATE[l.id],live=l.status==='available'||l.status==='reserved';
+    return `<div class="lrow"><div style="width:112px;height:84px;border-radius:12px;overflow:hidden;background:var(--tint);flex:none">${p?`<img src="${esc(pubUrl(p))}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:0">`:''}</div>
+<div class="lb2"><b>${esc(carName(l))}</b> <span class="bdg ${st[1]}">${esc(st[0])}</span><br>
+<span style="color:var(--mut);font-size:14px">${esc(kes(l.price))} · posted ${esc(when(l.created_at))}${r?` · ★ ${r.avg} (${r.n})`:''}</span>
+${l.status==='pending'?'<p class="hint" style="margin:6px 0 0">We are checking this car. It will go live once approved.</p>':''}
+${l.status==='rejected'?'<p class="hint" style="margin:6px 0 0;color:#8A1C14">We could not approve this car. Check the photos and details, then edit and send it again.</p>':''}
+${ed?`<div class="g" style="margin-top:12px"><div><label class="l">Price (KES)</label><input class="fld" data-mk="price" inputmode="numeric" value="${esc(l.price)}"></div>
+<div><label class="l">Mileage (km)</label><input class="fld" data-mk="mileage" inputmode="numeric" value="${esc(l.mileage??'')}"></div>
+<div><label class="l">Town / area</label><input class="fld" data-mk="location" maxlength="80" value="${esc(l.location||'')}"></div>
+<div><label class="l">Phone / WhatsApp</label><input class="fld" data-mk="seller_phone" type="tel" value="${esc(l.seller_phone||'')}"></div></div>
+<label class="l">Description</label><textarea class="fld" data-mk="description" maxlength="2000">${esc(l.description||'')}</textarea>
+${live?'<p class="hint">If you change the details (not just the price), we check the car again before it shows.</p>':''}<div id="merr-${esc(l.id)}"></div>`:''}
+<div class="row" style="margin-top:10px">
+${ed?`<button class="btn sm" data-msave="${esc(l.id)}">${l.status==='rejected'?'Save and send again':'Save changes'}</button><button class="btn sm light" data-mcancel="1">Cancel</button>`
+:`${live?`<button class="btn sm light" data-go="car/${esc(l.id)}">View listing</button>`:`<button class="btn sm light" data-go="car/${esc(l.id)}">Preview</button>`}<button class="btn sm light" data-medit="${esc(l.id)}">${l.status==='rejected'?'Edit and send again':'Edit'}</button>${live?`<button class="btn sm light" data-msold="${esc(l.id)}">Mark as sold</button>`:''}
+${MYDEL===l.id?`<button class="btn sm red" data-mdely="${esc(l.id)}">Yes, remove it</button><button class="btn sm light" data-mdeln="1">Keep</button>`:`<button class="btn sm light" style="color:#B3261E" data-mdel="${esc(l.id)}">Remove</button>`}`}</div></div></div>`};
+  app.innerHTML=`<section class="sec" style="padding-top:28px"><div class="wrap" style="max-width:900px">
+<div class="mk-head" style="align-items:center"><div><h2>My cars</h2><p class="sub" style="margin:6px 0 0;font-size:16px">${esc(authName()||ME.email)}</p></div><div class="row"><button class="btn" data-go="post">+ Post a car</button><button class="btn light" id="so">Sign out</button></div></div>
+${fl?`<div class="msg ok" role="status">${esc(fl)}</div>`:''}${error?`<div class="msg err">Could not load your cars. Please refresh.</div>`:''}
+${rows.length?rows.map(row).join(''):`<div class="empty"><b style="color:var(--ink);font-size:18px">You have not posted a car yet</b><p style="margin:8px 0 16px">Post your car with photos. Buyers will call or WhatsApp you.</p><button class="btn" data-go="post">Post a car</button></div>`}</div></section>`;
+  $('#so').onclick=async()=>{await sb.auth.signOut();ME=null;renderNav();go('')};
+  const on=(s,f)=>app.querySelectorAll(s).forEach(f),fail=m=>app.querySelector('.wrap').insertAdjacentHTML('afterbegin',`<div class="msg err" role="alert">${esc(m)}</div>`);
+  on('[data-medit]',b=>b.onclick=()=>{MYEDIT=b.dataset.medit;MYDEL=null;viewMy()});
+  on('[data-mcancel]',b=>b.onclick=()=>{MYEDIT=null;viewMy()});
+  on('[data-mdel]',b=>b.onclick=()=>{MYDEL=b.dataset.mdel;viewMy()});
+  on('[data-mdeln]',b=>b.onclick=()=>{MYDEL=null;viewMy()});
+  on('[data-msold]',b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.from('fq_listings').update({status:'sold'}).eq('id',b.dataset.msold);if(error){b.disabled=false;return fail(error.message)}MYFLASH='Marked as sold. It no longer shows on the website.';viewMy()});
+  on('[data-msave]',b=>b.onclick=async()=>{const id=b.dataset.msave,l=rows.find(x=>x.id===id),u={};
+    app.querySelectorAll('[data-mk]').forEach(i=>{let x=i.value.trim();const k=i.dataset.mk;if(k==='price')x=parseInt(x.replace(/[^\d]/g,''),10);else if(k==='mileage')x=x===''?null:parseInt(x.replace(/[^\d]/g,''),10);else x=x||null;u[k]=x});
+    const er=m=>$('#merr-'+id).innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;
+    if(!(u.price>0))return er('Enter a price above zero.');
+    if(u.mileage!==null&&!(u.mileage>=0))return er('Mileage must be zero or more.');
+    if(!u.location)return er('Enter your town or area.');
+    if(!u.seller_phone||u.seller_phone.replace(/\D/g,'').length<7)return er('Enter a valid phone number.');
+    if(l&&l.status==='rejected')u.status='pending';
+    b.disabled=true;const {error}=await sb.from('fq_listings').update(u).eq('id',id);
+    if(error){b.disabled=false;return er(error.message)}
+    MYEDIT=null;MYFLASH=l&&l.status==='rejected'?'Sent again for review. We will check it soon.':'Changes saved.';viewMy()});
+  on('[data-mdely]',b=>b.onclick=async()=>{const id=b.dataset.mdely,l=rows.find(x=>x.id===id);b.disabled=true;
+    const {error}=await sb.from('fq_listings').delete().eq('id',id);if(error){b.disabled=false;return fail(error.message)}
+    if(l&&l.photo_paths&&l.photo_paths.length)await sb.storage.from('fq-listings').remove(l.photo_paths);
+    MYDEL=null;MYFLASH='Your car was removed.';viewMy()})}
+
 /* ---------- cars for sale (public) ---------- */
 const WA='14033630449';
 const pubUrl=p=>SB_URL+'/storage/v1/object/public/fq-listings/'+String(p).split('/').map(encodeURIComponent).join('/');
 const carName=c=>[c.year,c.make,c.model,c.trim].filter(Boolean).join(' ');
-const carCard=c=>{const p=(c.photo_paths||[])[0];
+async function loadRates(){try{const {data}=await sb.rpc('fq_ratings');for(const k in RATE)delete RATE[k];(data||[]).forEach(r=>RATE[r.listing_id]={avg:Number(r.avg_rating).toFixed(1),n:Number(r.n)})}catch(_){}}
+const carCard=c=>{const p=(c.photo_paths||[])[0],r=RATE[c.id],mine=c.source==='user';
   return `<button class="carc" data-go="car/${esc(c.id)}" aria-label="${esc(carName(c))}, ${esc(kes(c.price))}">
-<span class="ph">${p?`<img src="${esc(pubUrl(p))}" alt="${esc(carName(c))}" loading="lazy">`:'<span class="none">No photo yet</span>'}${c.status==='reserved'?'<span class="tag res">Reserved</span>':''}</span>
-<span class="bd"><span class="nm">${esc(carName(c))}</span><span class="mt">${[c.mileage!=null?Number(c.mileage).toLocaleString('en-KE')+' km':'',c.condition].filter(Boolean).map(esc).join(' · ')}</span><span class="pr">${esc(kes(c.price))}</span></span></button>`};
+<span class="ph">${p?`<img src="${esc(pubUrl(p))}" alt="${esc(carName(c))}" loading="lazy">`:'<span class="none">No photo yet</span>'}${c.status==='reserved'?'<span class="tag res">Reserved</span>':''}${mine?'':'<span class="tag dl">FQ Dealership</span>'}</span>
+<span class="bd"><span class="nm">${esc(carName(c))}</span><span class="mt">${[c.mileage!=null?Number(c.mileage).toLocaleString('en-KE')+' km':'',c.condition,c.location].filter(Boolean).map(esc).join(' · ')}</span>
+<span class="rt">${r?`${stars(r.avg)} <b>${esc(r.avg)}</b> <span>(${r.n})</span>`:'<span class="norate">No ratings yet</span>'}</span><span class="pr">${esc(kes(c.price))}</span></span></button>`};
 async function fetchListings(limit){
-  let q=sb.from('fq_listings').select('id,year,make,model,trim,mileage,condition,price,photo_paths,status,created_at').in('status',['available','reserved']).order('created_at',{ascending:false});
+  let q=sb.from('fq_listings').select('id,year,make,model,trim,mileage,condition,price,photo_paths,status,created_at,source,seller_name,location').in('status',['available','reserved']).order('created_at',{ascending:false});
   if(limit)q=q.limit(limit);return q}
 async function homeCars(){
   const rt=RT;const box=$('#home-cars');if(!box)return;
-  const {data}=await fetchListings(3);if(!data||!data.length||rt!==RT||!$('#home-cars'))return;
-  box.innerHTML=`<section class="hcars" id="cars-home"><div class="wrap"><div class="mk-head"><div><h2>Cars for sale</h2><p class="sub" style="margin-top:8px">Inspected cars from our lot. Tell us which one you like and we will call you.</p></div><button class="btn light" data-go="cars">See all cars</button></div>
-<div class="cars">${data.map(carCard).join('')}</div></section>`}
+  const [{data}]=await Promise.all([fetchListings(6),loadRates()]);if(!data||!data.length||rt!==RT||!$('#home-cars'))return;
+  box.innerHTML=`<section class="hcars" id="cars-home"><div class="wrap"><div class="mk-head"><div><h2>Latest cars for sale</h2><p class="sub" style="margin-top:8px">Cars from owners and from our dealership. Open a car to see the photos, rating and seller contact.</p></div><button class="btn light" data-go="cars">See all cars</button></div>
+<div class="cars">${data.map(carCard).join('')}</div></div></section>`}
 async function viewCars(){
   const rt=RT;document.title='Cars for sale | FQ Dealership';
-  app.innerHTML=`<section class="sec"><div class="wrap"><div class="mk-head"><div><h2>Cars for sale</h2><p class="sub" style="margin-top:8px">Every car here has been checked by our team. Open a car, then send us a message and we will call you back.</p></div>
-<div class="mk-tools" id="mk-tools"></div></div><div id="mk-list"><p class="sub">Loading cars…</p></div></div></section>`;
-  const {data,error}=await fetchListings();const out=$('#mk-list');if(!out||rt!==RT)return;
+  app.innerHTML=`<section class="sec"><div class="wrap"><div class="mk-head"><div><h2>Cars for sale</h2><p class="sub" style="margin-top:8px">Cars from owners and from our dealership. Open a car to see photos and ratings, then call or WhatsApp the seller.</p></div>
+<button class="btn" data-go="post">+ Post your car</button></div><div class="mk-tools" id="mk-tools" style="margin-bottom:18px"></div><div id="mk-list"><p class="sub">Loading cars…</p></div></div></section>`;
+  const [{data,error}]=await Promise.all([fetchListings(),loadRates()]);const out=$('#mk-list');if(!out||rt!==RT)return;
   if(error)return out.innerHTML=`<div class="msg err">Could not load the cars. Please refresh the page.</div>`;
   const all=data||[];
-  if(!all.length)return out.innerHTML=`<div class="empty"><b style="color:var(--ink);font-size:18px">No cars listed right now</b><p style="margin:8px 0 16px">New cars are added often. Message us on WhatsApp and tell us what you are looking for.</p><a class="btn" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi FQ Dealership, I am looking for a car.')}" target="_blank" rel="noopener">WhatsApp us</a></div>`;
-  const makes=[...new Set(all.map(c=>c.make))].sort();let mk='',so='new';
-  $('#mk-tools').innerHTML=`<select class="fld" id="mk-make" aria-label="Filter by make"><option value="">All makes</option>${makes.map(m=>`<option>${esc(m)}</option>`).join('')}</select>
-<select class="fld" id="mk-sort" aria-label="Sort cars"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>`;
-  const draw=()=>{let r=all.filter(c=>!mk||c.make===mk);
+  if(!all.length)return out.innerHTML=`<div class="empty"><b style="color:var(--ink);font-size:18px">No cars listed right now</b><p style="margin:8px 0 16px">Be the first to post a car, or message us on WhatsApp and tell us what you are looking for.</p><div class="row" style="justify-content:center"><button class="btn" data-go="post">Post your car</button><a class="btn light" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi FQ Dealership, I am looking for a car.')}" target="_blank" rel="noopener">WhatsApp us</a></div></div>`;
+  const makes=[...new Set(all.map(c=>c.make))].sort();let mk='',so='new',sl='',q='';
+  $('#mk-tools').innerHTML=`<input class="fld" id="mk-q" type="search" placeholder="Search make or model" aria-label="Search cars" style="min-width:200px;flex:1 1 200px">
+<select class="fld" id="mk-make" aria-label="Filter by make"><option value="">All makes</option>${makes.map(m=>`<option>${esc(m)}</option>`).join('')}</select>
+<select class="fld" id="mk-sl" aria-label="Filter by seller"><option value="">All sellers</option><option value="user">Private sellers</option><option value="dealer">FQ Dealership</option></select>
+<select class="fld" id="mk-sort" aria-label="Sort cars"><option value="new">Newest first</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option><option value="rt">Best rated</option></select>`;
+  const draw=()=>{let r=all.filter(c=>(!mk||c.make===mk)&&(!sl||c.source===sl)&&(!q||carName(c).toLowerCase().includes(q)));
     if(so==='lo')r=[...r].sort((a,b)=>a.price-b.price);if(so==='hi')r=[...r].sort((a,b)=>b.price-a.price);
-    out.innerHTML=`<p class="hint" style="margin:0 0 14px">${r.length} car${r.length===1?'':'s'}</p><div class="cars">${r.map(carCard).join('')}</div>`};
-  $('#mk-make').onchange=e=>{mk=e.target.value;draw()};$('#mk-sort').onchange=e=>{so=e.target.value;draw()};draw()}
+    if(so==='rt')r=[...r].sort((a,b)=>Number((RATE[b.id]||{}).avg||0)-Number((RATE[a.id]||{}).avg||0));
+    out.innerHTML=r.length?`<p class="hint" style="margin:0 0 14px">${r.length} car${r.length===1?'':'s'}</p><div class="cars">${r.map(carCard).join('')}</div>`:`<div class="empty">No cars match your search. Try fewer filters.</div>`};
+  $('#mk-make').onchange=e=>{mk=e.target.value;draw()};$('#mk-sort').onchange=e=>{so=e.target.value;draw()};$('#mk-sl').onchange=e=>{sl=e.target.value;draw()};$('#mk-q').oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};draw()}
 async function viewCar(id){
   const rt=RT;
   app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="cars">← All cars</button><p class="sub">Loading…</p></div></section>`;
   const ok=/^[0-9a-f-]{36}$/i.test(id);
-  const {data}=ok?await sb.from('fq_listings').select('id,year,make,model,trim,mileage,condition,description,price,photo_paths,status').eq('id',id).in('status',['available','reserved']).maybeSingle():{data:null};
+  const [{data},_r]=await Promise.all([ok?sb.from('fq_listings').select('id,year,make,model,trim,mileage,condition,description,price,photo_paths,status,source,seller_name,seller_phone,location,created_by').eq('id',id).maybeSingle():{data:null},loadRates()]);
   if(rt!==RT)return;
+  const live=data&&(data.status==='available'||data.status==='reserved'),mine=data&&ME&&data.created_by===ME.id;
   if(!data){document.title='Car not available | FQ Dealership';return app.innerHTML=`<section class="sec"><div class="wrap"><button class="back" data-go="cars">← All cars</button><div class="empty"><b style="color:var(--ink);font-size:18px">This car is no longer available</b><p style="margin:8px 0 16px">It may have been sold. See what else we have.</p><button class="btn" data-go="cars">See all cars</button></div></div></section>`}
-  const c=data,name=carName(c),ph=c.photo_paths||[];document.title=name+' for sale | FQ Dealership';
-  const spec=[['Year',c.year],['Make',c.make],['Model',c.model],['Mileage',c.mileage!=null?Number(c.mileage).toLocaleString('en-KE')+' km':null],['Condition',c.condition]].filter(x=>x[1]!=null&&x[1]!=='');
-  app.innerHTML=`<section class="sec" style="padding-top:28px"><div class="wrap"><button class="back" data-go="cars">← All cars</button>
-<div class="car-wrap"><div class="car-gal">
-${ph.length?`<img class="gal-main" id="gm" src="${esc(pubUrl(ph[0]))}" alt="${esc(name)}">${ph.length>1?`<div class="gal-th">${ph.map((p,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${esc(pubUrl(p))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`:`<div class="empty">Photos coming soon</div>`}
-</div><aside class="car-side"><h2 style="font-size:clamp(34px,4.5vw,48px)">${esc(name)}</h2>
-<div class="car-price" style="margin-top:8px">${esc(kes(c.price))}</div>
-${c.status==='reserved'?'<div class="msg info">This car is reserved. You can still send a message in case the sale falls through.</div>':''}
-<div class="specs">${spec.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
-<div class="card" style="padding:22px;box-shadow:0 10px 30px -18px rgba(14,32,56,.35);border:1.5px solid var(--line)" id="inq-card"><h3 style="font-size:24px">Interested in this car?</h3>
-<p class="hint" style="margin:6px 0 14px">Send your details. Our team will call you to arrange a viewing.</p>
+  const c=data,name=carName(c),ph=c.photo_paths||[],pv=!live,usr=c.source==='user';document.title=name+' for sale | FQ Dealership';
+  document.body.classList.toggle('usercar',usr);
+  const spec=[['Year',c.year],['Make',c.make],['Model',c.model],['Mileage',c.mileage!=null?Number(c.mileage).toLocaleString('en-KE')+' km':null],['Condition',c.condition],['Location',c.location]].filter(x=>x[1]!=null&&x[1]!=='');
+  const r=RATE[c.id],link=location.origin+location.pathname+'#car/'+c.id,ds=waNum(c.seller_phone);
+  const dealerBox=`<div class="card" style="padding:22px;box-shadow:0 10px 30px -18px rgba(14,32,56,.35);border:1.5px solid var(--line)" id="inq-card"><h3 style="font-size:24px">Interested in this car?</h3>
+<p class="hint" style="margin:6px 0 14px">Sold by FQ Dealership. Send your details and our team will call you to arrange a viewing.</p>
 <form id="inq" novalidate><div class="hp" aria-hidden="true"><label>Website<input id="iw" tabindex="-1" autocomplete="off"></label></div>
 <label class="l" for="in">Your name *</label><input class="fld" id="in" autocomplete="name" style="margin-bottom:12px">
 <label class="l" for="ip">Phone *</label><input class="fld" id="ip" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" style="margin-bottom:12px">
 <label class="l" for="ie">Email <span class="opt">(optional)</span></label><input class="fld" id="ie" type="email" autocomplete="email" style="margin-bottom:12px">
 <label class="l" for="im">Message <span class="opt">(optional)</span></label><textarea class="fld" id="im" rows="3" maxlength="1000">I am interested in the ${esc(name)}.</textarea>
 <div id="ierr"></div><button class="btn" type="submit" style="width:100%;margin-top:6px" id="ib">Contact the seller</button></form>
-<div class="row" style="margin-top:12px"><a class="btn light sm" style="flex:1" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, I am interested in the '+name+' ('+kes(c.price)+') on fqusedcars.com')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn light sm" style="flex:1" href="tel:+14033630449">Call us</a></div></div></aside>
-${c.description?`<div class="car-desc"><h3>About this car</h3><p style="white-space:pre-wrap;line-height:1.7;margin:10px 0 0">${esc(c.description)}</p></div>`:''}</div></div></section>`;
+<div class="row" style="margin-top:12px"><a class="btn light sm" style="flex:1" href="https://wa.me/${WA}?text=${encodeURIComponent('Hi, I am interested in the '+name+' ('+kes(c.price)+') on fqusedcars.com')}" target="_blank" rel="noopener">WhatsApp</a><a class="btn light sm" style="flex:1" href="tel:+14033630449">Call us</a></div></div>`;
+  const userBox=`<div class="card sellerbox" id="inq-card"><h3 style="font-size:24px">Contact the seller</h3>
+<div class="sl-who"><span class="av" aria-hidden="true">${esc((c.seller_name||'?').trim().charAt(0).toUpperCase())}</span><div><b>${esc(c.seller_name||'Private seller')}</b><span>${esc(c.location||'')}${c.location?' · ':''}Private seller</span></div></div>
+${c.seller_phone?`<a class="btn" style="width:100%;margin-top:14px" href="tel:${esc(c.seller_phone.replace(/[^\d+]/g,''))}">Call ${esc(c.seller_phone)}</a>
+${ds.length>=9?`<a class="btn wabtn" style="width:100%;margin-top:10px" href="https://wa.me/${esc(ds)}?text=${encodeURIComponent('Hi, I saw your '+name+' ('+kes(c.price)+') on fqusedcars.com. Is it still available?')}" target="_blank" rel="noopener">Message on WhatsApp</a>`:''}`:'<p class="hint">The seller has not added a phone number.</p>'}
+<div class="tips"><b>Stay safe</b><ul><li>Meet in a public place, in daylight.</li><li>Check the car and its ownership papers before you pay.</li><li>Never send money before you have seen the car.</li></ul>
+<a class="fl2" href="https://wa.me/${WA}?text=${encodeURIComponent('I want to report this listing: '+name+' '+link)}" target="_blank" rel="noopener">Report this listing</a></div></div>`;
+  app.innerHTML=`<section class="sec" style="padding-top:28px"><div class="wrap"><button class="back" data-go="cars">← All cars</button>
+${pv?`<div class="msg info" role="status">This is a preview. ${c.status==='pending'?'Your car is waiting for review and is not public yet.':'This car is not visible to the public.'}</div>`:''}
+<div class="car-wrap"><div class="car-gal">
+${ph.length?`<img class="gal-main" id="gm" src="${esc(pubUrl(ph[0]))}" alt="${esc(name)}">${ph.length>1?`<div class="gal-th">${ph.map((p,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}" aria-label="Photo ${i+1}"><img src="${esc(pubUrl(p))}" alt="" loading="lazy"></button>`).join('')}</div>`:''}`:`<div class="empty">Photos coming soon</div>`}
+</div><aside class="car-side"><h2 style="font-size:clamp(34px,4.5vw,48px)">${esc(name)}</h2>
+${r?`<a class="rt-sum" href="#rev" id="rv-jump">${stars(r.avg)} <b>${esc(r.avg)}</b> <span>(${r.n} rating${r.n===1?'':'s'})</span></a>`:''}
+<div class="car-price" style="margin-top:8px">${esc(kes(c.price))}</div>
+${c.status==='reserved'?'<div class="msg info">This car is reserved. You can still contact the seller in case the sale falls through.</div>':''}
+<div class="specs">${spec.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
+${usr?userBox:dealerBox}</aside>
+${c.description?`<div class="car-desc"><h3>About this car</h3><p style="white-space:pre-wrap;line-height:1.7;margin:10px 0 0">${esc(c.description)}</p></div>`:''}</div>
+<section class="revs" id="rev" aria-labelledby="rev-h"><h3 id="rev-h">Ratings and reviews</h3><div id="rev-body"><p class="hint">Loading…</p></div></section></div></section>`;
   const gm=$('#gm');
   if(gm){gm.onclick=()=>{const lb=$('#lb');lb.querySelector('img').src=gm.src;lb.classList.remove('hide')};
     app.querySelectorAll('.gal-th button').forEach(b=>b.onclick=()=>{gm.src=pubUrl(ph[+b.dataset.i]);app.querySelectorAll('.gal-th button').forEach(x=>x.classList.toggle('on',x===b))})}
-  $('#inq').addEventListener('submit',async e=>{e.preventDefault();
+  const jp=$('#rv-jump');if(jp)jp.onclick=e=>{e.preventDefault();$('#rev').scrollIntoView({behavior:'smooth'})};
+  loadReviews(c,mine,live,rt);
+  const inq=$('#inq');if(!inq)return;
+  inq.addEventListener('submit',async e=>{e.preventDefault();
     const er=m=>$('#ierr').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;$('#ierr').innerHTML='';
     const nm=$('#in').value.trim(),ph2=$('#ip').value.trim(),em=$('#ie').value.trim(),ms=$('#im').value.trim();
     if(nm.length<2)return er('Enter your name.');
@@ -868,6 +1101,39 @@ ${c.description?`<div class="car-desc"><h3>About this car</h3><p style="white-sp
     if(!$('#iw').value){const {error}=await sb.rpc('fq_inquire',{p_listing:c.id,p_name:nm,p_phone:ph2,p_email:em,p_message:ms});
       if(error){b.disabled=false;b.textContent='Contact the seller';return er(error.message||'Could not send. Please try again or call us.')}}
     $('#inq-card').innerHTML=`<h3 style="font-size:24px">Message sent</h3><div class="msg ok">Thank you, ${esc(nm.split(/\s+/)[0])}. We received your message about the ${esc(name)} and will call you on ${esc(ph2)} soon.</div><p class="hint" style="margin:0">Want a faster answer? Message us on WhatsApp or call +1 (403) 363-0449.</p>`})}
+
+/* ---------- ratings and reviews ---------- */
+async function loadReviews(c,mine,live,rt){
+  const box=$('#rev-body');if(!box)return;
+  const {data,error}=await sb.from('fq_reviews').select(ME?'id,user_id,author_name,rating,comment,created_at':'id,author_name,rating,comment,created_at').eq('listing_id',c.id).order('created_at',{ascending:false});
+  if(rt!==RT||!$('#rev-body'))return;
+  if(error)return box.innerHTML='<p class="hint">Could not load ratings.</p>';
+  const rs=data||[],n=rs.length,avg=n?(rs.reduce((a,x)=>a+x.rating,0)/n):0,my=ME?rs.find(x=>x.user_id===ME.id):null;
+  const dist=[5,4,3,2,1].map(k=>{const m=rs.filter(x=>x.rating===k).length;return `<div class="bar"><span>${k}★</span><i><b style="width:${n?Math.round(m/n*100):0}%"></b></i><span>${m}</span></div>`}).join('');
+  let form='';
+  if(!live)form='';
+  else if(!ME)form=`<div class="revform"><p style="margin:0 0 10px"><b>Have you seen or driven this car?</b> Sign in to rate it and help other buyers.</p><button class="btn" id="rv-in">Sign in to rate</button></div>`;
+  else if(mine)form=`<div class="revform"><p class="hint" style="margin:0">This is your car, so you cannot rate it.</p></div>`;
+  else form=`<form class="revform" id="rvf" novalidate><b>${my?'Your rating':'Rate this car'}</b>
+<div class="starpick" role="radiogroup" aria-label="Your rating">${[1,2,3,4,5].map(k=>`<button type="button" role="radio" aria-checked="false" aria-label="${k} star${k>1?'s':''}" data-s="${k}">★</button>`).join('')}</div>
+<label class="l" for="rv-c" style="margin-top:10px">Your review <span class="opt">(optional)</span></label><textarea class="fld" id="rv-c" maxlength="1000" placeholder="How was the car? Was the listing honest?">${esc(my?my.comment||'':'')}</textarea>
+<div id="rv-err"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit" id="rv-go">${my?'Update my rating':'Post my rating'}</button>${my?'<button class="btn light" type="button" id="rv-del">Delete my rating</button>':''}</div></form>`;
+  box.innerHTML=`<div class="rv-top"><div class="rv-big"><b>${n?avg.toFixed(1):'–'}</b>${stars(avg)}<span>${n?n+' rating'+(n===1?'':'s'):'No ratings yet'}</span></div><div class="rv-dist">${dist}</div></div>
+${form}
+<div class="rv-list">${rs.map(x=>`<article class="rv"><div class="rv-h"><b>${esc(x.author_name)}</b>${stars(x.rating)}<span>${esc(new Date(x.created_at).toLocaleDateString('en-KE',{dateStyle:'medium'}))}</span></div>${x.comment?`<p>${esc(x.comment)}</p>`:''}</article>`).join('')}</div>
+${n?'':'<p class="hint">Be the first to share how this car was.</p>'}`;
+  const si=$('#rv-in');if(si)si.onclick=()=>{NEXT='car/'+c.id;go('login')};
+  const f=$('#rvf');if(!f)return;
+  let val=my?my.rating:0;const paint=()=>f.querySelectorAll('.starpick button').forEach(b=>{const on=+b.dataset.s<=val;b.classList.toggle('on',on);b.setAttribute('aria-checked',String(+b.dataset.s===val))});paint();
+  f.querySelectorAll('.starpick button').forEach(b=>b.onclick=()=>{val=+b.dataset.s;paint()});
+  const er=m=>$('#rv-err').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;
+  f.addEventListener('submit',async e=>{e.preventDefault();$('#rv-err').innerHTML='';
+    if(!val)return er('Tap a star to choose your rating.');
+    const b=$('#rv-go');b.disabled=true;const comment=$('#rv-c').value.trim()||null;
+    const {error}=my?await sb.from('fq_reviews').update({rating:val,comment}).eq('id',my.id):await sb.from('fq_reviews').insert({listing_id:c.id,rating:val,comment});
+    if(error){b.disabled=false;return er(/duplicate|unique/i.test(error.message||'')?'You have already rated this car.':(error.message||'Could not save your rating.'))}
+    await viewCar(c.id);const rv=$('#rev');if(rv)rv.scrollIntoView()});
+  const d=$('#rv-del');if(d)d.onclick=async()=>{d.disabled=true;const {error}=await sb.from('fq_reviews').delete().eq('id',my.id);if(error){d.disabled=false;return er(error.message)}await viewCar(c.id)}}
 
 /* ---------- seller status ---------- */
 function viewStatus(){
@@ -890,7 +1156,7 @@ $('#sf').addEventListener('submit',async e=>{e.preventDefault();
   ${r.reviewer_note?`<div class="msg info"><b>Note from our reviewer:</b><br>${esc(r.reviewer_note)}</div>`:''}</div>`;});}
 
 /* ---------- admin ---------- */
-const A={me:null,subs:[],staff:[],events:[],tab:'overview',filter:'all',q:'',open:null,edit:false,confirmDel:false,listings:[],inqs:[],qf:'new',ledit:null,ldel:null,qdel:null,flash:'',adding:false};
+const A={me:null,subs:[],staff:[],events:[],revs:[],tab:'overview',filter:'all',q:'',open:null,edit:false,confirmDel:false,listings:[],inqs:[],qf:'new',ledit:null,ldel:null,qdel:null,flash:'',adding:false};
 async function viewAdmin(){
   const {data:{session}}=await sb.auth.getSession();
   if(!session){return adminLogin();}
@@ -919,14 +1185,15 @@ async function adminPending(session){
 <button class="btn" id="out2" style="width:100%;margin-top:14px">Sign out</button></div></div></section>`;
   $('#out2').onclick=async()=>{await sb.auth.signOut();A.me=null;viewAdmin()};}
 async function loadAll(){
-  const [s,t,ls,iq,ev]=await Promise.all([
+  const [s,t,ls,iq,ev,rv]=await Promise.all([
     sb.from('fq_submissions').select('*').order('created_at',{ascending:false}),
     A.me.role==='admin'?sb.from('fq_staff').select('*').order('created_at'):Promise.resolve({data:A.staff}),
     sb.from('fq_listings').select('*').order('created_at',{ascending:false}),
     sb.from('fq_inquiries').select('*').order('created_at',{ascending:false}),
-    sb.from('fq_events').select('*').order('created_at',{ascending:false}).limit(100)]);
+    sb.from('fq_events').select('*').order('created_at',{ascending:false}).limit(100),
+    sb.from('fq_reviews').select('*').order('created_at',{ascending:false})]);
   A.subs=s.data||[];A.staff=t.data||[];A.events=ev.data||[];
-  if(!ls.error)A.listings=ls.data||[];if(!iq.error)A.inqs=iq.data||[];}
+  if(!ls.error)A.listings=ls.data||[];if(!iq.error)A.inqs=iq.data||[];if(!rv.error)A.revs=rv.data||[];}
 function helpOpen(){if(matchMedia('(max-width:700px)').matches)return false;try{if(localStorage.getItem('fq_help_seen'))return false;localStorage.setItem('fq_help_seen','1')}catch(_){}return true}
 function adminShell(){
   const cnt=k=>k==='all'?A.subs.length:A.subs.filter(s=>s.status===k).length;
@@ -948,13 +1215,14 @@ function adminShell(){
 <div class="tabs" role="tablist">
 <button class="chip ${A.tab==='overview'?'on':''}" data-tab="overview" title="Totals, trends and what needs your attention">Overview</button>
 <button class="chip ${A.tab==='subs'?'on':''}" data-tab="subs" title="Cars sellers have submitted">Submissions (${A.subs.length})</button>
-<button class="chip ${A.tab==='listings'?'on':''}" data-tab="listings" title="Cars you are selling to the public">Post cars (${A.listings.filter(l=>l.status==='available'||l.status==='reserved').length})</button>
+<button class="chip ${A.tab==='listings'?'on':''}" data-tab="listings" title="Cars you are selling to the public">Post cars (${A.listings.filter(l=>l.status==='available'||l.status==='reserved').length})${A.listings.filter(l=>l.status==='pending').length?` · ${A.listings.filter(l=>l.status==='pending').length} to approve`:''}</button>
 <button class="chip ${A.tab==='inq'?'on':''}" data-tab="inq" title="Buyers who want one of your cars">Inquiries${A.inqs.filter(q=>q.status==='new').length?` (${A.inqs.filter(q=>q.status==='new').length} new)`:''}</button>
+<button class="chip ${A.tab==='rev'?'on':''}" data-tab="rev" title="Ratings people left on cars">Reviews (${A.revs.length})</button>
 ${A.me.role==='admin'?`<button class="chip ${A.tab==='staff'?'on':''}" data-tab="staff" title="Add or remove team members">Staff${pend?` (${pend} waiting)`:''}</button>`:''}
 <button class="chip ${A.tab==='log'?'on':''}" data-tab="log" title="History of decisions and deletions">Activity</button></div>
 <div id="pane"></div></div>`;
   app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{A.tab=b.dataset.tab;A.open=null;A.ledit=null;A.ldel=null;A.qdel=null;A.adding=false;adminShell()});
-  if(A.tab==='overview')paneOverview();else if(A.tab==='subs')paneSubs();else if(A.tab==='listings')paneListings();else if(A.tab==='inq')paneInq();else if(A.tab==='staff')paneStaff();else paneLog();}
+  if(A.tab==='overview')paneOverview();else if(A.tab==='subs')paneSubs();else if(A.tab==='listings')paneListings();else if(A.tab==='inq')paneInq();else if(A.tab==='rev')paneRev();else if(A.tab==='staff')paneStaff();else paneLog();}
 function paneOverview(){
   const S=A.subs,n=k=>S.filter(s=>s.status===k).length;
   const day=d=>new Date(d).toLocaleDateString('en-CA');
@@ -1078,7 +1346,7 @@ async function save(id,u){
   if(error){const d=$('#derr');if(d)d.innerHTML=`<div class="msg err">${esc(error.message)}</div>`;return}
   await loadAll();adminShell();}
 /* ---------- admin: resale listings + inquiries ---------- */
-const LST={available:'Available',reserved:'Reserved',sold:'Sold',hidden:'Hidden'};
+const LST={available:'Available',reserved:'Reserved',sold:'Sold',hidden:'Hidden',pending:'Waiting for approval',rejected:'Not approved'};
 const QST={new:'New',contacted:'Contacted',closed:'Closed'};
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
 const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.length===10&&d[0]==='0')d='254'+d.slice(1);return d};
@@ -1124,14 +1392,15 @@ function paneListings(){
   const row=l=>{const p=(l.photo_paths||[])[0],ed=A.ledit===l.id,nn=nNew(l.id);
     return `<div class="lrow">${p?`<img src="${esc(pubUrl(p))}" alt="" loading="lazy">`:'<div style="width:112px;height:84px;border-radius:10px;background:var(--tint);flex:none"></div>'}
 <div class="lb2"><b>${esc(carName(l))}</b> <span class="bdg l-${esc(l.status)}">${esc(LST[l.status]||l.status)}</span><br>
-<span style="color:var(--mut);font-size:14px">${esc(kes(l.price))} · listed ${esc(when(l.created_at))}${nn?` · <b style="color:var(--dk-orange)">${nn} new ${nn===1?'inquiry':'inquiries'}</b>`:''}</span>
+<span style="color:var(--mut);font-size:14px">${esc(kes(l.price))} · listed ${esc(when(l.created_at))}${nn?` · <b class="sm-b" style="color:var(--dk-orange)">${nn} new ${nn===1?'inquiry':'inquiries'}</b>`:''}</span>
+${l.source==='user'?`<br><span style="font-size:14px">Posted by <b class="sm-b">${esc(l.seller_name||'a member')}</b> · ${esc(l.seller_phone||'')}${l.location?' · '+esc(l.location):''}</span>`:''}
 ${ed?`<div class="g" style="margin-top:12px"><div><label class="l">Price (KES)</label><input class="fld" data-lk="price" type="number" min="1" step="1000" value="${esc(l.price)}"></div>
 <div><label class="l">Status</label><select class="fld" data-lk="status">${Object.keys(LST).map(k=>`<option value="${k}" ${l.status===k?'selected':''}>${LST[k]}</option>`).join('')}</select></div>
 <div><label class="l">Mileage (km)</label><input class="fld" data-lk="mileage" type="number" min="0" value="${esc(l.mileage??'')}"></div></div>
 <label class="l">Description</label><textarea class="fld" data-lk="description" maxlength="2000">${esc(l.description||'')}</textarea><div id="lerr-${esc(l.id)}"></div>`:''}
 <div class="row" style="margin-top:10px">
 ${ed?`<button class="btn sm" data-lsave="${esc(l.id)}">Save changes</button><button class="btn sm light" data-lcancel="1">Cancel</button>`
-:`<button class="btn sm light" data-ledit="${esc(l.id)}">Edit</button>${l.status!=='sold'?`<button class="btn sm light" data-lsold="${esc(l.id)}">Mark as sold</button>`:''}<a class="btn sm light" href="${esc(location.pathname)}#car/${esc(l.id)}" target="_blank" rel="noopener">View on site</a>
+:`${l.status==='pending'||l.status==='rejected'?`<button class="btn sm green" data-lappr="${esc(l.id)}">Approve and publish</button>`:''}${l.status==='pending'?`<button class="btn sm light" data-lrej="${esc(l.id)}">Reject</button>`:''}<button class="btn sm light" data-ledit="${esc(l.id)}">Edit</button>${l.status!=='sold'?`<button class="btn sm light" data-lsold="${esc(l.id)}">Mark as sold</button>`:''}<a class="btn sm light" href="${esc(location.pathname)}#car/${esc(l.id)}" target="_blank" rel="noopener">View on site</a>
 ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remove it</button><button class="btn sm light" data-ldeln="1">Keep</button>`:`<button class="btn sm light" style="color:#B3261E" data-ldel="${esc(l.id)}">Remove</button>`}`}</div></div></div>`};
   const yr=new Date().getFullYear()+1;
   const addBox=A.adding?`<div class="decide" id="addbox" style="margin-bottom:16px"><b>Post a car for sale</b>
@@ -1146,8 +1415,8 @@ ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remov
 <label class="l" for="a-desc">Description <span class="opt">(shown to buyers)</span></label><textarea class="fld" id="a-desc" maxlength="2000" placeholder="Condition, service history, features."></textarea>
 <label class="l" for="a-photos">Photos <span class="opt">(up to 10, the first one is the cover)</span></label><input class="fld" id="a-photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
 <div id="a-err"></div><div class="row" style="margin-top:10px"><button class="btn sm" id="a-go">List this car for sale</button><button class="btn sm light" id="a-cancel">Cancel</button></div></div>`:`<div style="margin-bottom:14px"><button class="btn sm" id="a-open">+ Post a car for sale</button></div>`;
-  $('#pane').innerHTML=flash+addBox+`<p class="hint" style="margin-top:0">Cars you are selling to the public. Cars marked Available or Reserved show on the website under "Cars for sale". Sold and Hidden cars are not shown. You can also list an approved submission from the Submissions tab.</p>`+
-    (A.listings.length?A.listings.map(row).join(''):`<div class="empty">Nothing is listed yet. Tap "Post a car for sale" above.</div>`);
+  $('#pane').innerHTML=flash+addBox+`<p class="hint" style="margin-top:0">Cars on the website. Cars posted by visitors wait here for your approval, so check their photos and details, then approve or reject. Available and Reserved cars are public. You can also post your own car or list an approved submission from the Submissions tab.</p>`+
+    (A.listings.length?[...A.listings].sort((a,b)=>(b.status==='pending')-(a.status==='pending')).map(row).join(''):`<div class="empty">Nothing is listed yet. Tap "Post a car for sale" above.</div>`);
   const P=$('#pane'),on=(sel,fn)=>P.querySelectorAll(sel).forEach(fn);
   on('#a-open',b=>b.onclick=()=>{A.adding=true;paneListings()});
   on('#a-cancel',b=>b.onclick=()=>{A.adding=false;paneListings()});
@@ -1173,6 +1442,8 @@ ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remov
       if(error)throw error;
     }catch(ex){if(up.length)await sb.storage.from('fq-listings').remove(up);go.disabled=false;go.textContent='List this car for sale';return er(ex.message||'Could not list the car. Please try again.')}
     A.adding=false;A.flash='The car is now listed for sale. Buyers can see it on the website.';await loadAll();adminShell()});
+  on('[data-lappr]',b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.from('fq_listings').update({status:'available'}).eq('id',b.dataset.lappr);if(error){b.disabled=false;return fail(error.message)}A.flash='Approved. The car is now live on the website.';await loadAll();adminShell()});
+  on('[data-lrej]',b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.from('fq_listings').update({status:'rejected'}).eq('id',b.dataset.lrej);if(error){b.disabled=false;return fail(error.message)}A.flash='Rejected. The owner can edit the car and send it again.';await loadAll();adminShell()});
   on('[data-ledit]',b=>b.onclick=()=>{A.ledit=b.dataset.ledit;A.ldel=null;paneListings()});
   on('[data-lcancel]',b=>b.onclick=()=>{A.ledit=null;paneListings()});
   on('[data-ldel]',b=>b.onclick=()=>{A.ldel=b.dataset.ldel;paneListings()});
@@ -1189,6 +1460,13 @@ ${A.ldel===l.id?`<button class="btn sm red" data-ldely="${esc(l.id)}">Yes, remov
     const {error}=await sb.from('fq_listings').delete().eq('id',id);if(error){b.disabled=false;return fail(error.message)}
     if(l&&l.photo_paths&&l.photo_paths.length)await sb.storage.from('fq-listings').remove(l.photo_paths);
     A.ldel=null;A.flash='Listing removed.';await loadAll();adminShell()})}
+function paneRev(){
+  const flash=A.flash?`<div class="msg ok" role="status">${esc(A.flash)}</div>`:'';A.flash='';
+  $('#pane').innerHTML=flash+`<p class="hint" style="margin-top:0">Ratings and comments people left on cars. Delete any that are abusive, fake or off topic.</p>`+
+  (A.revs.length?A.revs.map(r=>{const l=A.listings.find(x=>x.id===r.listing_id);return `<div class="lrow" style="display:block"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><b>${esc(r.author_name)}</b><span style="color:var(--mut);font-size:13px">${esc(when(r.created_at))}</span></div>
+<div style="margin:2px 0 6px;font-size:14px;color:var(--mut)">${stars(r.rating)} on <b style="color:var(--ink)">${l?esc(carName(l)):'a removed car'}</b></div>${r.comment?`<p style="margin:0 0 8px;white-space:pre-wrap">${esc(r.comment)}</p>`:''}
+<button class="btn sm light" style="color:#B3261E" data-rdel="${esc(r.id)}">Delete</button></div>`}).join(''):`<div class="empty">No ratings yet.</div>`);
+  $('#pane').querySelectorAll('[data-rdel]').forEach(b=>b.onclick=async()=>{if(!confirm('Delete this review?'))return;b.disabled=true;const {error}=await sb.from('fq_reviews').delete().eq('id',b.dataset.rdel);if(error){b.disabled=false;return $('#pane').insertAdjacentHTML('afterbegin',`<div class="msg err">${esc(error.message)}</div>`)}A.flash='Review deleted.';await loadAll();adminShell()})}
 function paneInq(){
   const f=A.qf||'new',cnt=k=>k==='all'?A.inqs.length:A.inqs.filter(q=>q.status===k).length;
   const rows=A.inqs.filter(q=>f==='all'||q.status===f);
