@@ -796,15 +796,16 @@ app.innerHTML=`
 </div>
 </div></section>
 <section class="cta" id="contact"><div class="wrap">
-<div><h2>Ready to sell your car?</h2><p>Send us the details and photos. A reviewer gets back to you with an offer, usually within a day.</p></div>
-<div class="row"><button class="btn big" data-scroll="sell-form">Get my offer</button><a class="btn big ghost" href="https://wa.me/14033630449" target="_blank" rel="noopener">WhatsApp us</a><a class="btn big ghost" href="tel:+14033630449">Call us</a></div>
+<div><h2>Ready to sell your car?</h2><p>Post it for buyers to see, or send us the details for a cash offer from FQ Dealership.</p></div>
+<div class="row"><a class="btn big" href="#post">Post my car for sale</a><button class="btn big ghost" data-scroll="sell-form">Get a cash offer</button><a class="btn big ghost" href="https://wa.me/14033630449" target="_blank" rel="noopener">WhatsApp us</a><a class="btn big ghost" href="tel:+14033630449">Call us</a></div>
 </div></section>`;
 formView();homeCars();}
 
 function formView(){
 const c=$('#formcard');
-c.innerHTML=`<h3 style="font-size:36px">Sell your car</h3>
-<p style="margin:6px 0 0;font-size:14px;color:var(--mut)">We'll never share your details. Required fields are marked *.</p>
+c.innerHTML=`<h3 style="font-size:36px">Sell to FQ Dealership</h3>
+<p style="margin:6px 0 0;font-size:15px;color:var(--mut)">Want a quick cash offer from us? Fill this in and our team replies, usually within a day. We'll never share your details. Required fields are marked *.</p>
+<div class="msg info" style="margin:14px 0 0"><b>Want to sell to other people instead?</b> <a href="#post" style="color:var(--dor,#B34A0C);font-weight:700">Post your car for sale</a>. It goes live on the Cars page for everyone to see.</div>
 <form id="f" novalidate>
 <span class="sect">VEHICLE DETAILS</span>
 <div class="g"><div><label class="l" for="year">Year *</label><input class="fld" id="year" inputmode="numeric" maxlength="4" placeholder="e.g. 2019"></div>
