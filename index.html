@@ -667,6 +667,12 @@ body[data-route=admin]{background:linear-gradient(180deg,#EDF1F8,#F6F8FC 280px)}
 .sec.tint{background:#fff}.sec.tint{border-top:1px solid #E6EBF3}
 .hcars{background:#fff}
 .carc,.card{border:1px solid #E3E9F2}
+
+/* ---- decluttered ---- */
+.more-d{margin-top:22px;border-top:1px solid #E6EBF3;padding-top:6px}
+.more-d>summary{cursor:pointer;font-weight:700;padding:14px 0;color:var(--ink)}
+.hero{padding-bottom:clamp(40px,6vw,72px)}
+@media (max-width:600px){.perks{display:none}}
 </style>
 </head>
 <body>
@@ -745,18 +751,6 @@ app.innerHTML=`
 <li>${svg('lock')}<span><b>Rated by buyers</b>, honest reviews on every car</span></li>
 </ul>
 </div>
-<div class="road" aria-hidden="true">
-<svg viewBox="0 0 900 250" preserveAspectRatio="xMidYMax meet" class="car" fill="none" stroke="#F0782A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path pathLength="1" d="M60 200 L60 168 Q60 150 80 146 L176 128 Q214 74 292 66 L508 66 Q590 70 636 118 L768 134 Q836 144 846 172 L850 200 L770 200 A42 42 0 0 0 686 200 L274 200 A42 42 0 0 0 190 200 Z"/>
-<path pathLength="1" d="M204 126 Q228 84 292 78 L334 78 L334 126 Z"/>
-<path pathLength="1" d="M352 78 L498 78 Q556 82 592 126 L352 126 Z"/>
-<path pathLength="1" d="M334 126 L334 190 M352 126 L352 190"/>
-<path pathLength="1" d="M820 150 L842 154 M64 160 L84 160"/>
-<circle pathLength="1" cx="232" cy="200" r="32"/><circle pathLength="1" cx="232" cy="200" r="12"/>
-<circle pathLength="1" cx="728" cy="200" r="32"/><circle pathLength="1" cx="728" cy="200" r="12"/>
-</svg>
-<div class="line"></div>
-</div>
 </section>
 
 <div id="home-cars"></div>
@@ -777,25 +771,15 @@ app.innerHTML=`
 </form>
 </div></section>
 
-<section class="sec mkhow" id="market-how"><div class="wrap">
-<h2>Sell your car to other people</h2>
-<p class="sub">Post your car yourself and deal directly with buyers. Anyone can see it, and posting takes a few minutes.</p>
+<section class="sec mkhow" id="how"><div class="wrap">
+<h2>How it works</h2>
+<p class="sub">Sell your car to other people in three steps.</p>
 <ol class="steps3">
 <li><b>Post your car</b><span>Create an account, then add photos, details and your price.</span></li>
 <li><b>It goes live</b><span>Your car shows on the Cars page right away, for anyone to see.</span></li>
 <li><b>Buyers contact you</b><span>People call or WhatsApp you directly. You agree the sale between you.</span></li>
 </ol>
-<div class="row" style="margin-top:26px"><button class="btn big" data-go="post">Post your car</button><button class="btn big light" data-go="cars">Browse cars</button></div>
-</div></section>
-<section class="sec" id="how"><div class="wrap">
-<h2>How selling works</h2>
-<p class="sub">From telling us about your car to cash in hand, usually within a day or two.</p>
-<ol class="route">
-<li><span class="stop">1</span><h3>Tell us about it</h3><p>Fill out the form below with your vehicle's details and a few photos. It takes about three minutes.</p></li>
-<li><span class="stop">2</span><h3>Get an offer</h3><p>Our reviewer checks the details and photos, then approves your car and sends an offer, usually within a day.</p></li>
-<li><span class="stop">3</span><h3>Bring it in</h3><p>Visit us and we inspect the car so the offer can be confirmed.</p></li>
-<li><span class="stop">4</span><h3>Get paid</h3><p>Sign the paperwork and walk away with payment the same day. No waiting on a cheque.</p></li>
-</ol>
+<div class="row" style="margin-top:26px"><button class="btn big" data-go="post">Post your car</button></div>
 </div></section>
 
 <section class="sec about" id="about"><div class="wrap">
@@ -804,7 +788,7 @@ app.innerHTML=`
 <div class="who-t"><p>FQ Dealership is a used-car dealership that buys and sells quality vehicles. We make selling simple: you send us your car's details and photos, we give you a fair offer, and we pay you once the car passes inspection.</p>
 <p>Every offer comes from a real person who reviews your car, not from an automatic quote. You always know where you stand, and you are never pressured to sell.</p></div>
 </div>
-<div class="vm">
+<details class="more-d"><summary>Our vision, mission and values</summary><div class="vm">
 <div class="vm-b"><h3>Our vision</h3><p>To be the used-car dealership people trust first, where buying or selling a car is clear, fair and stress-free.</p></div>
 <div class="vm-b"><h3>Our mission</h3><p>To give every seller an honest offer and every buyer a quality car, with straight answers, clear prices and quick payment.</p></div>
 </div>
@@ -814,42 +798,30 @@ app.innerHTML=`
 <div><dt>Fairness</dt><dd>Offers are based on the car's real condition, with the same rules for everyone.</dd></div>
 <div><dt>Quality</dt><dd>We inspect every car we buy, so what we sell is a car we stand behind.</dd></div>
 <div><dt>Respect</dt><dd>We value your time and treat every customer the way we would want to be treated.</dd></div>
-</dl>
+</dl></details>
 </div></section>
 
-<section class="sec buy" id="we-buy"><div class="wrap">
-<h2>What we buy</h2>
-<p class="sub">We buy any make or model, in any condition. These are the ones we see most.</p>
-<ul class="makes"><li>Toyota</li><li>Nissan</li><li>Honda</li><li>Subaru</li><li>Mazda</li><li>Mitsubishi</li><li>Suzuki</li><li>Isuzu</li><li>Volkswagen</li><li>Mercedes-Benz</li><li>BMW</li><li>Land Rover</li><li class="more">Any other make</li></ul>
-</div></section>
 
 <section class="sec tint" id="sell-form"><div class="wrap"><div class="cols">
 <div class="side">
-<h2>Get a real offer on your car</h2>
-<p class="sub">No obligation, no pressure. The more details and photos you share, the more accurate our offer will be.</p>
-<ul class="checks">
-<li>${svg('cash')}<span><b>We pay cash.</b> Clean, simple payment, with no waiting on financing to clear.</span></li>
-<li>${svg('shield')}<span><b>Any make, any condition.</b> Running, not running, high mileage. We'll still take a look.</span></li>
-<li>${svg('clock')}<span><b>Fast turnaround.</b> Most offers come back within a day of submitting the form.</span></li>
-</ul>
+<h2>Your car details</h2>
+<p class="sub">The more details and photos you share, the more accurate our offer will be.</p>
 <p class="already">Already sent your car? <button class="link" data-go="status">Check your offer status</button></p>
 </div>
 <div class="card formcard" id="formcard"></div>
 </div></div></section>
 
 <section class="sec" id="faq"><div class="wrap" style="max-width:820px">
-<h2>Questions sellers ask</h2>
+<h2>Common questions</h2>
 <div class="faq">
 <details><summary>Which cars do you buy?</summary><p>Any make or model, in any condition. Running or not, we'll still take a look.</p></details>
 <details><summary>How soon will I hear back?</summary><p>Most offers come back within a day of submitting the form. You can check the status any time with your reference code and phone number.</p></details>
-<details><summary>Do I have to sell if I get an offer?</summary><p>No. Every offer is no-obligation, with no pressure.</p></details>
 <details><summary>When do I get paid?</summary><p>The same day. Bring the car in, we inspect it, you sign the paperwork and walk away with payment.</p></details>
-<details><summary>Do I need to send photos?</summary><p>A few clear shots help most: the outside, the inside and the odometer. The more you share, the more accurate our offer will be.</p></details>
 </div>
 </div></section>
 <section class="cta" id="contact"><div class="wrap">
 <div><h2>Post your car for sale</h2><p>Create a free account, add photos and your price, and buyers call or WhatsApp you. Prefer a quick sale? Ask us for a cash offer.</p></div>
-<div class="row"><a class="btn big" href="#post">Post my car for sale</a><button class="btn big ghost" data-scroll="sell-form">Get a cash offer</button><a class="btn big ghost" href="https://wa.me/14033630449" target="_blank" rel="noopener">WhatsApp us</a><a class="btn big ghost" href="tel:+14033630449">Call us</a></div>
+<div class="row"><a class="btn big" href="#post">Post my car for sale</a><button class="btn big ghost" data-scroll="sell-form">Get a cash offer</button></div>
 </div></section>`;
 formView();homeCars();}
 
@@ -1118,7 +1090,7 @@ async function homeCars(){
 <span class="feat-row"><span class="feat-pr">${esc(kes(f.price))}</span><span class="feat-go">View car</span></span>${r?`<span class="feat-rt">${stars(r.avg)} <b>${esc(r.avg)}</b> <span>(${r.n})</span></span>`:''}</span></button>`;
     const hc=$('#hero-count');if(hc){hc.hidden=false;hc.innerHTML=`<b>${data.length>=6?'6+':data.length}</b> car${data.length===1?'':'s'} for sale right now`}}
   box.innerHTML=`<section class="hcars" id="cars-home"><div class="wrap"><div class="mk-head"><div><h2>Latest cars for sale</h2><p class="sub" style="margin-top:8px">Cars from owners and from our dealership. Open a car to see the photos, rating and seller contact.</p></div><button class="btn light" data-go="cars">See all cars</button></div>
-<div class="cars">${data.map(carCard).join('')}</div></div></section>`}
+<div class="cars">${data.filter(x=>x.id!==f.id).slice(0,3).map(carCard).join('')}</div></div></section>`}
 async function viewCars(){
   const rt=RT;document.title='Cars for sale | FQ Dealership';
   app.innerHTML=`<section class="sec"><div class="wrap"><div class="mk-head"><div><h2>Cars for sale</h2><p class="sub" style="margin-top:8px">Cars from owners and from our dealership. Open a car to see photos and ratings, then call or WhatsApp the seller.</p></div>
