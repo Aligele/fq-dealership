@@ -621,6 +621,8 @@ nav.site .btn.acct{gap:6px}
 
 .ac{position:relative}.acl{position:absolute;left:0;right:0;top:100%;margin-top:-2px;z-index:30;max-height:230px;overflow-y:auto;background:#fff;border:1.5px solid #CBD3E0;border-radius:10px;box-shadow:0 10px 26px rgba(8,17,31,.16)}
 .aci{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #EEF1F6;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink,#0B1626);cursor:pointer}.aci:hover,.aci:focus{background:#FFF4EA}
+.qa-s{background:#0E2038;color:#fff;font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+#qa{margin-top:28px}
 </style>
 </head>
 <body>
@@ -1111,12 +1113,13 @@ ${c.status==='reserved'?'<div class="msg info">This car is reserved. You can sti
 <div class="specs">${spec.map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('')}</div>
 ${usr?userBox:(pv?'<p class="hint">Preview only. This car is not public.</p>':dealerBox)}</aside>
 ${c.description?`<div class="car-desc"><h3>About this car</h3><p style="white-space:pre-wrap;line-height:1.7;margin:10px 0 0">${esc(c.description)}</p></div>`:''}</div>
+<section class="revs" id="qa" aria-labelledby="qa-h"><h3 id="qa-h">Questions and answers</h3><div id="qa-body"><p class="hint">Loading…</p></div></section>
 <section class="revs" id="rev" aria-labelledby="rev-h"><h3 id="rev-h">Ratings and reviews</h3><div id="rev-body"><p class="hint">Loading…</p></div></section></div></section>`;
   const gm=$('#gm');
   if(gm){gm.onclick=()=>{const lb=$('#lb');lb.querySelector('img').src=gm.src;lb.classList.remove('hide')};
     app.querySelectorAll('.gal-th button').forEach(b=>b.onclick=()=>{gm.src=pubUrl(ph[+b.dataset.i]);app.querySelectorAll('.gal-th button').forEach(x=>x.classList.toggle('on',x===b))})}
   const jp=$('#rv-jump');if(jp)jp.onclick=e=>{e.preventDefault();$('#rev').scrollIntoView({behavior:'smooth'})};
-  loadReviews(c,mine,live,rt);
+  loadReviews(c,mine,live,rt);loadQA(c,mine,live,rt);
   const inq=$('#inq');if(!inq)return;
   inq.addEventListener('submit',async e=>{e.preventDefault();
     const er=m=>$('#ierr').innerHTML=`<div class="msg err" role="alert">${esc(m)}</div>`;$('#ierr').innerHTML='';
@@ -1128,6 +1131,35 @@ ${c.description?`<div class="car-desc"><h3>About this car</h3><p style="white-sp
     if(!$('#iw').value){const {error}=await sb.rpc('fq_inquire',{p_listing:c.id,p_name:nm,p_phone:ph2,p_email:em,p_message:ms});
       if(error){b.disabled=false;b.textContent='Contact the seller';return er(error.message||'Could not send. Please try again or call us.')}}
     $('#inq-card').innerHTML=`<h3 style="font-size:24px">Message sent</h3><div class="msg ok">Thank you, ${esc(nm.split(/\s+/)[0])}. We received your message about the ${esc(name)} and will call you on ${esc(ph2)} soon.</div><p class="hint" style="margin:0">Want a faster answer? Message us on WhatsApp or call +1 (403) 363-0449.</p>`})}
+
+/* ---------- public questions and answers ---------- */
+let ISSTAFF=null;
+async function loadQA(c,mine,live,rt){
+  const box=$('#qa-body');if(!box)return;
+  const [{data,error},st]=await Promise.all([
+    sb.from('fq_comments').select(ME?'id,user_id,author_name,is_seller,body,created_at':'id,author_name,is_seller,body,created_at').eq('listing_id',c.id).order('created_at',{ascending:true}),
+    ME&&ISSTAFF===null?sb.from('fq_staff').select('user_id').eq('user_id',ME.id).maybeSingle():Promise.resolve(null)]);
+  if(st)ISSTAFF=!!st.data;if(!ME)ISSTAFF=null;
+  if(rt!==RT||!$('#qa-body'))return;
+  if(error)return box.innerHTML='<p class="hint">Could not load questions.</p>';
+  const cs=data||[],when=d=>new Date(d).toLocaleString('en-KE',{dateStyle:'medium',timeStyle:'short'});
+  let form='';
+  if(!live)form='';
+  else if(!ME)form=`<div class="revform"><p style="margin:0 0 10px"><b>Have a question about this car?</b> Sign in to ask it. Everyone can read the answer.</p><button class="btn" id="qa-in">Sign in to ask</button></div>`;
+  else form=`<form class="revform" id="qaf" novalidate><label class="l" for="qa-t">${mine?'Reply to buyers':'Ask a question'} <span class="opt">(public, 500 characters max)</span></label><textarea class="fld" id="qa-t" maxlength="500" placeholder="${mine?'Write your reply':'Is it still available? Any accident history?'}"></textarea>
+<p class="hint" style="margin:8px 0 0">Do not post phone numbers or payment details here. Never pay before you see the car.</p><div id="qa-err"></div><div class="row" style="margin-top:10px"><button class="btn" type="submit" id="qa-go">Post</button></div></form>`;
+  box.innerHTML=`${form}<div class="rv-list">${cs.map(x=>`<article class="rv"><div class="rv-h"><b>${esc(x.author_name)}</b>${x.is_seller?'<span class="qa-s">Seller</span>':''}<span>${esc(when(x.created_at))}</span></div><p style="white-space:pre-wrap">${esc(x.body)}</p>${ME&&(x.user_id===ME.id||ISSTAFF)?`<button class="link" data-d="${esc(x.id)}" style="font-size:13px">Delete</button>`:''}</article>`).join('')}</div>${cs.length?'':'<p class="hint">No questions yet. Be the first to ask.</p>'}`;
+  const si=$('#qa-in');if(si)si.onclick=()=>{NEXT='car/'+c.id;go('login')};
+  box.querySelectorAll('[data-d]').forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await sb.from('fq_comments').delete().eq('id',b.dataset.d);if(rt!==RT)return;if(error){b.disabled=false;return}loadQA(c,mine,live,rt)});
+  const f=$('#qaf');if(!f)return;
+  f.addEventListener('submit',async e=>{e.preventDefault();$('#qa-err').innerHTML='';
+    const body=$('#qa-t').value.trim();
+    if(!body)return $('#qa-err').innerHTML='<div class="msg err" role="alert">Write your message first.</div>';
+    const b=$('#qa-go');b.disabled=true;b.textContent='Posting…';
+    const {error}=await sb.from('fq_comments').insert({listing_id:c.id,body});
+    if(rt!==RT)return;
+    if(error){b.disabled=false;b.textContent='Post';return $('#qa-err').innerHTML=`<div class="msg err" role="alert">${esc(error.message||'Could not post. Please try again.')}</div>`}
+    loadQA(c,mine,live,rt)})}
 
 /* ---------- ratings and reviews ---------- */
 async function loadReviews(c,mine,live,rt){
