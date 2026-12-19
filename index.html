@@ -869,7 +869,7 @@ function renderNav(){
    (ME?`<button class="btn sm acct" data-go="my" aria-label="My cars">${person}<span class="lg">My cars</span></button>`:`<button class="btn sm acct" data-go="login" aria-label="Sign in">${person}<span class="lg">Sign in</span></button>`)}
 sb.auth.onAuthStateChange((ev,s)=>{ME=s?s.user:null;renderNav();if(ev==='PASSWORD_RECOVERY')go('reset')});
 const READY=sb.auth.getSession().then(({data})=>{if(data&&data.session&&!ME){ME=data.session.user;renderNav()}}).catch(()=>{});
-const COUNTIES=['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang\'a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
+const COUNTRIES=["Kenya", "Uganda", "Tanzania", "Rwanda", "Burundi", "Somalia", "Ethiopia", "South Sudan", "Djibouti", "Eritrea", "Canada", "United States", "United Kingdom", "United Arab Emirates", "Saudi Arabia", "Qatar", "Kuwait", "Oman", "Bahrain", "Afghanistan", "Albania", "Algeria", "Andorra", "Angola", "Argentina", "Armenia", "Australia", "Austria", "Azerbaijan", "Bangladesh", "Belarus", "Belgium", "Benin", "Bolivia", "Bosnia and Herzegovina", "Botswana", "Brazil", "Bulgaria", "Burkina Faso", "Cambodia", "Cameroon", "Central African Republic", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Costa Rica", "Croatia", "Cuba", "Cyprus", "Czechia", "DR Congo", "Denmark", "Dominican Republic", "Ecuador", "Egypt", "El Salvador", "Estonia", "Eswatini", "Finland", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Guatemala", "Guinea", "Haiti", "Honduras", "Hungary", "Iceland", "India", "Indonesia", "Iran", "Iraq", "Ireland", "Israel", "Italy", "Ivory Coast", "Jamaica", "Japan", "Jordan", "Kazakhstan", "Kosovo", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Lithuania", "Luxembourg", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Mauritania", "Mauritius", "Mexico", "Moldova", "Mongolia", "Montenegro", "Morocco", "Mozambique", "Myanmar", "Namibia", "Nepal", "Netherlands", "New Zealand", "Nicaragua", "Niger", "Nigeria", "North Macedonia", "Norway", "Pakistan", "Palestine", "Panama", "Paraguay", "Peru", "Philippines", "Poland", "Portugal", "Romania", "Russia", "Senegal", "Serbia", "Seychelles", "Sierra Leone", "Singapore", "Slovakia", "Slovenia", "South Africa", "South Korea", "Spain", "Sri Lanka", "Sudan", "Sweden", "Switzerland", "Syria", "Taiwan", "Thailand", "Togo", "Tunisia", "Turkey", "Ukraine", "Uruguay", "Uzbekistan", "Venezuela", "Vietnam", "Yemen", "Zambia", "Zimbabwe", "Other"];
 const authMeta=k=>ME&&ME.user_metadata&&ME.user_metadata[k]||'';
 const authName=()=>ME&&ME.user_metadata&&ME.user_metadata.full_name||'';
 async function viewLogin(mode){
@@ -882,8 +882,8 @@ async function viewLogin(mode){
 <div class="card">${tabs}<form id="af" novalidate>
 ${mode==='up'?`<label class="l" for="an">Full name *</label><input class="fld" id="an" autocomplete="name" maxlength="60" style="margin-bottom:14px">
 <label class="l" for="aph">Phone / WhatsApp *</label><input class="fld" id="aph" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" style="margin-bottom:14px">
-<div class="g" style="margin-bottom:14px"><div><label class="l" for="aco">County *</label><select class="fld" id="aco" autocomplete="address-level1"><option value="">Select county</option>${COUNTIES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
-<div><label class="l" for="aci">City / town *</label><input class="fld" id="aci" autocomplete="address-level2" maxlength="60" placeholder="Westlands"></div></div>`:''}
+<div class="g" style="margin-bottom:14px"><div><label class="l" for="aco">Country *</label><select class="fld" id="aco" autocomplete="country-name"><option value="">Select country</option>${COUNTRIES.map(c=>`<option>${esc(c)}</option>`).join('')}</select></div>
+<div><label class="l" for="aci">City / town *</label><input class="fld" id="aci" autocomplete="address-level2" maxlength="60" placeholder="Nairobi"></div></div>`:''}
 ${mode!=='reset'?`<label class="l" for="ae">Email *</label><input class="fld" id="ae" type="email" autocomplete="email" style="margin-bottom:14px">`:''}
 ${mode==='in'||mode==='up'||mode==='reset'?`<label class="l" for="ap">${mode==='reset'?'New password':'Password'} *${mode!=='in'?' <span class="opt">(8 characters or more)</span>':''}</label><input class="fld" id="ap" type="password" autocomplete="${mode==='in'?'current-password':'new-password'}" style="margin-bottom:16px">`:''}
 <div id="aerr"></div><button class="btn" type="submit" style="width:100%" id="ab">${mode==='in'?'Sign in':mode==='up'?'Create account':mode==='forgot'?'Send reset link':'Save password'}</button></form>
@@ -898,14 +898,14 @@ ${mode==='forgot'?`<p style="margin:14px 0 0;font-size:14px"><button class="link
     const ph=$('#aph')?$('#aph').value.trim():'',co=$('#aco')?$('#aco').value:'',ci=$('#aci')?$('#aci').value.trim():'';
     if(mode==='up'&&nm.length<2)return er('Enter your full name.');
     if(mode==='up'&&ph.replace(/\D/g,'').length<9)return er('Enter a valid phone number.');
-    if(mode==='up'&&!co)return er('Choose your county.');
+    if(mode==='up'&&!co)return er('Choose your country.');
     if(mode==='up'&&ci.length<2)return er('Enter your city or town.');
     if(mode==='in'&&!pw)return er('Enter your password.');
     if((mode==='up'||mode==='reset')&&pw.length<8)return er('Password must be at least 8 characters.');
     const b=$('#ab'),label=b.textContent;b.disabled=true;b.textContent='Please wait…';
     try{
       if(mode==='in'){const {data,error}=await sb.auth.signInWithPassword({email:em,password:pw});if(error)throw error;ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
-      if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,phone:ph,county:co,city:ci},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
+      if(mode==='up'){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,phone:ph,country:co,city:ci},emailRedirectTo:location.origin+location.pathname}});if(error)throw error;
         if(data.user&&data.user.identities&&data.user.identities.length===0)throw new Error('An account with this email already exists. Sign in instead.');
         if(data.session){ME=data.user;renderNav();const n=NEXT||'my';NEXT='';return go(n)}
         b.disabled=false;b.textContent=label;return ok('Account created. We sent a link to '+em+'. Open it to confirm your email, then sign in.')}
@@ -919,7 +919,7 @@ async function viewPost(){
   document.title='Post a car for sale | FQ Dealership';await READY;
   if(!ME){NEXT='post';return go('login')}
   let phone=authMeta('phone');try{phone=phone||localStorage.getItem('fq_phone')||''}catch(_){}
-  const locDef=[authMeta('city'),authMeta('county')].filter(Boolean).join(', ');
+  const locDef=[authMeta('city'),authMeta('country')||authMeta('county')].filter(Boolean).join(', ');
   const yr=new Date().getFullYear()+1;
   app.innerHTML=`<section class="sec" style="padding-top:28px"><div class="wrap" style="max-width:760px"><button class="back" data-go="cars">← All cars</button>
 <h2>Post a car for sale</h2><p class="sub" style="margin:8px 0 22px">Add clear photos and honest details. Your car goes live straight away and anyone can see it. Buyers will call or WhatsApp you directly.</p>
@@ -939,7 +939,7 @@ async function viewPost(){
 <div class="msg info" style="margin-top:0">Your name, town and phone number are shown to buyers on your listing so they can call or WhatsApp you.</div>
 <div class="g"><div><label class="l" for="p-name">Your name *</label><input class="fld" id="p-name" autocomplete="name" maxlength="60" value="${esc(authName())}"></div>
 <div><label class="l" for="p-phone">Phone / WhatsApp *</label><input class="fld" id="p-phone" type="tel" autocomplete="tel" placeholder="+254 7XX XXX XXX" value="${esc(phone)}"></div>
-<div><label class="l" for="p-loc">City / town and county *</label><input class="fld" id="p-loc" maxlength="80" placeholder="Westlands, Nairobi" value="${esc(locDef)}"></div></div>
+<div><label class="l" for="p-loc">City and country *</label><input class="fld" id="p-loc" maxlength="80" placeholder="Nairobi, Kenya" value="${esc(locDef)}"></div></div>
 <div id="perr"></div><button class="btn big" type="submit" id="pb" style="width:100%">Post my car</button></form></div></div></section>`;
   if(!$('#qs-makes'))app.insertAdjacentHTML('beforeend','<datalist id="qs-makes"><option value="Toyota"><option value="Nissan"><option value="Honda"><option value="Subaru"><option value="Mazda"><option value="Mitsubishi"><option value="Suzuki"><option value="Isuzu"><option value="Volkswagen"><option value="Mercedes-Benz"><option value="BMW"><option value="Land Rover"></datalist>');
   const files=()=>[...$('#p-photos').files].slice(0,8);
